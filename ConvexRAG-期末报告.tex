@@ -1,4 +1,12 @@
-\documentclass[zihao=5, a4paper, fontset=fandol]{ctexart}
+\documentclass[zihao=5, a4paper, fontset=none]{ctexart}
+
+% Use TrueType CJK fonts (CID TrueType + ToUnicode) for universal PDF.js / desktop rendering
+\setCJKmainfont[
+  BoldFont={WenQuanYi Zen Hei},
+  ItalicFont={AR PL KaitiM GB}
+]{AR PL SungtiL GB}
+\setCJKsansfont{WenQuanYi Zen Hei}
+\setCJKmonofont{WenQuanYi Zen Hei}
 
 \usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.5cm]{geometry}
 \usepackage{amsmath, amssymb, amsthm, bm}
@@ -15,7 +23,7 @@
 \linespread{1.22}
 \setlength{\parskip}{3pt}
 
-% Section title formatting (clean standard academic style)
+% Section & appendix title formatting (clean standard Chinese academic style)
 \ctexset{
   section = {
     format = \large\bfseries\raggedright,
@@ -31,6 +39,10 @@
     format = \normalsize\bfseries\raggedright,
     beforeskip = 7pt plus 2pt minus 1pt,
     afterskip = 3pt plus 1pt
+  },
+  appendix = {
+    name = {附录~},
+    number = \Alph{section}
   }
 }
 
@@ -48,7 +60,7 @@
 \setlist[itemize]{leftmargin=1.8em, itemsep=2pt, topsep=3pt, parsep=0pt}
 \setlist[enumerate]{leftmargin=1.8em, itemsep=2pt, topsep=3pt, parsep=0pt}
 
-% Theorem environments (upright Chinese text avoids fake italic font warnings)
+% Theorem environments (upright Chinese text)
 \theoremstyle{definition}
 \newtheorem{theorem}{定理}
 \newtheorem{proposition}{命题}
@@ -77,7 +89,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\enlargethispage{2\baselineskip}
+\enlargethispage{1\baselineskip}
 
 % Title block (classic single-column academic header)
 \begin{center}
@@ -91,13 +103,11 @@
 \end{center}
 \vspace{2pt}
 
-% Abstract box
+% Single-paragraph academic abstract
 \noindent\rule{\textwidth}{0.6pt}
 \vspace{2pt}
 \noindent\textbf{摘要：}
-多跳检索增强生成（RAG）要把同一问题的多段关联证据同时排进有限的上下文窗口。本文冻结 BM25 与 Dense 两路检索器，把融合权重学习写成概率单纯形约束下的正则化 pairwise logistic 优化问题，并进一步构建面向每题最难支持证据的非光滑凸代理目标 $F_{\mathrm{hard}}$。通过 Hessian 正定下界与单纯形紧性，证明原目标满足 $\lambda$-强凸性并存在唯一全局最优解；由 Slater 条件得到强对偶和 KKT 充要条件，进而导出边界解转向内点解的闭式正则阈值 $\lambda_{\mathrm{crit}}$。求解端实现了标量投影梯度下降（PGD）、Armijo 回溯线搜索 PGD、一般 $m$ 维排序式单纯形投影 PGD~\cite{duchi2008}、一维导数与次微分二分法，以及 CVXPY/CLARABEL 锥规划核验。
-
-在 2WikiMultiHopQA~\cite{ho2020} 固定候选池的 1,000 道训练题上，验证集选定的 $\lambda=10^{-4}$ 低于临界阈值 $\lambda_{\mathrm{crit}}=0.0283$，各求解器一致收束到边界解 $\alpha^*=0$（100 题子集与 CVXPY 吻合）；当 $\lambda=0.1$ 跨过阈值进入内点区，五类求解器同样收敛至同一解 $\alpha^*\approx 0.3061$，步数差异与理论收缩因子吻合。500 道独立留出题上，Convex-PGD 的完整证据覆盖率（\textbf{AllEvidence@6}）为 \textbf{77.00\%}，比等权融合高 \textbf{3.80 个百分点}（配对 bootstrap 95\% CI：\texttt{[0.40, 7.20]}），与 Dense-only 相同，相对验证集网格高 0.40 个百分点（95\% CI：\texttt{[-1.40, 2.20]}）。按题型拆解发现，Dense 在需要桥接推理的 \texttt{bridge\_comparison}（四段证据）和 \texttt{compositional} 题上大幅领先 BM25，这是全局权重倾向语义通道的直接原因。最难证据代理 Convex-hard 在验证集自动锁定 $\lambda=0.1$ 的内点解 $\alpha^*=0.2043$，留出集 AllEvidence@6 达到 \textbf{77.60\%}（较等权融合高 4.40 个百分点，95\% CI：\texttt{[1.60, 7.20]}），且 Recall@1 与 MRR 相对 Convex-PGD 分别提升 0.60 与 0.78 个百分点（95\% CI 均不含零），但 5 折交叉验证显示其主指标相对 Convex-PGD 的平均优势较温和（77.16\% $\pm$ 0.26\% 对 77.00\% $\pm$ 0.00\%）。扩展至四路通道（$m=4$）的真单纯形实验表明，排序式单纯形投影 PGD 能自动将冗余通道置零并保留 6.12\% 的标题匹配权重，较四路等权融合提升 7.60 个百分点；加入回溯线搜索后迭代数减少 4 至 8 倍。归一化消融进一步证实，不做题内归一化会使 Lipschitz 上界膨胀 117.5 倍，并将留出集 AllEvidence@6 拉低 12.00 个百分点。
+多跳检索增强生成（RAG）要求将同一问题的多段关联证据同时排入有限上下文窗口，固定等权融合难以适配词法与语义检索器的强度差异。本文在冻结检索器参数与固定候选池的设定下，将混合检索权重学习建模为概率单纯形约束下的正则化 pairwise logistic 凸优化问题，并构造面向每题最难支持证据的非光滑凸代理目标 $F_{\mathrm{hard}}$。理论上，由 Hessian 正定下界与单纯形紧性证明目标函数的 $\lambda$-强凸性与唯一全局最优解，利用 Slater 条件建立强对偶与 KKT 充要条件，并从驻点条件导出边界解向内点解转变的闭式正则阈值 $\lambda_{\mathrm{crit}}$；算法上，实现了标量投影梯度下降（PGD）、Armijo 回溯线搜索 PGD、一般 $m$ 维排序式单纯形投影 PGD~\cite{duchi2008}、一维导数/次微分二分法与 CVXPY/CLARABEL 锥规划核验。在 2WikiMultiHopQA~\cite{ho2020} 上，全训练集（1,000 题）验证集锁定的 $\lambda=10^{-4}$ 低于阈值 $\lambda_{\mathrm{crit}}=0.0283$，各求解器一致收敛至边界解 $\alpha^*=0$，而在 $\lambda=0.1$ 内点工况下亦一致收敛至 $\alpha^*\approx 0.3061$，收敛速度与理论收缩界吻合。在 500 道独立留出题上，Convex-PGD 的完整证据覆盖率（AllEvidence@6）达到 77.00\%，较等权融合提高 3.80 个百分点（95\% CI：\texttt{[0.40, 7.20]}），5 折交叉验证零方差；题型拆解表明 Dense 在隐式桥接类问题上的显著优势主导了全局权重。最难证据代理 Convex-hard 锁定内点解 $\alpha^*=0.2043$，留出集 AllEvidence@6 达 77.60\%（5 折均值 77.16\% $\pm$ 0.26\%），且 Recall@1 与 MRR 相对 Convex-PGD 分别提升 0.60 与 0.78 个百分点。进一步地，四路通道（$m=4$）真单纯形实验验证了排序式投影自动剔除冗余通道的能力（较四路等权提升 7.60 个百分点，回溯线搜索使迭代步数减少 4.2 至 7.8 倍），归一化消融则表明不做题内归一化会使 Lipschitz 上界膨胀 117.5 倍并使留出集覆盖下降 12.00 个百分点。
 
 \vspace{4pt}
 \noindent\textbf{关键词：} 凸优化；投影梯度下降；KKT 条件；多跳问答；混合检索；完整证据覆盖\par
@@ -106,17 +116,15 @@
 
 \section{绪论与研究问题}
 
-检索增强生成依赖外部检索结果支撑大语言模型作答。多跳问答往往要求把多段彼此关联的证据同时排入前 $k$ 位，缺任何一段都会导致推理链断裂。词法检索（BM25）对显式实体名敏感，稠密语义检索（Dense Retriever）擅长捕捉跨句语义与隐式实体关系。人工设定固定等权往往顾此失彼，也难以适应不同检索器组合之间的强度差距。
+检索增强生成依赖外部检索结果支撑大语言模型作答。多跳问答要求将多段彼此关联的证据同时排入前 $k$ 位，缺失任一段都会导致推理链断裂。词法检索（BM25）对显式实体名敏感，稠密语义检索（Dense Retriever）擅长捕捉跨句语义与隐式实体关系。固定等权融合难以适应不同检索器组合之间的强度差距。
 
-本文在冻结检索器参数、固定每题候选文档池的设定下，用带线性约束的凸优化学习融合权重，重点回答四个问题：
+本文在冻结检索器参数、固定每题候选文档池的设定下，用带线性约束的凸优化学习融合权重，研究以下四个问题：
 \begin{itemize}
-  \item \textbf{RQ1（理论性质）}：冻结得分后的权重学习在什么条件下构成强凸问题？如何给出最优解唯一性、KKT 条件以及边界解向内点解转变的解析判据？
+  \item \textbf{RQ1（理论性质）}：冻结得分后的权重学习在什么条件下构成强凸问题？最优解唯一性、KKT 条件以及边界解向内点解转变的解析判据是什么？
   \item \textbf{RQ2（算法与数值核验）}：标量 PGD、Armijo 回溯 PGD 与一般 $m$ 维单纯形投影 PGD，在两路边界解、两路内点解以及四路真单纯形问题上，能否稳定收敛至二分法或 CVXPY 锥规划参考解？
-  \item \textbf{RQ3（检索实效与稳健性）}：凸优化权重在独立留出集上能否提升多跳完整证据覆盖？得分归一化与数据划分变化会如何影响条件数、最优权重及检索结果？
-  \item \textbf{RQ4（多跳代理扩展）}：把逐对平均损失换成面向每题最难支持证据的非光滑凸代理 $F_{\mathrm{hard}}$，能否在保持强凸性的同时改善完整覆盖与头部排序？
+  \item \textbf{RQ3（检索实效与稳健性）}：凸优化权重在独立留出集上能否提升多跳完整证据覆盖？得分归一化与数据划分变化如何影响条件数、最优权重及检索结果？
+  \item \textbf{RQ4（多跳代理扩展）}：将逐对平均损失替换为面向每题最难支持证据的非光滑凸代理 $F_{\mathrm{hard}}$，能否在保持强凸性的同时改善完整覆盖与头部排序？
 \end{itemize}
-
-本文聚焦于凸优化建模、理论推导、算法实现与数值核验，不涉及大语言模型微调或全语料开放域索引构建。
 
 \section{多跳混合检索问题形式化}
 
@@ -124,7 +132,7 @@
 \begin{equation}
   \tilde{s}_i(q,d)=\frac{s_i(q,d)-\min_{d'\in C_q}s_i(q,d')}{\max_{d'\in C_q}s_i(q,d')-\min_{d'\in C_q}s_i(q,d')}.
 \end{equation}
-若某路得分极差小于 $10^{-8}$，则将该路归一化向量整体置零。这一步只用到候选池内的冻结得分，既不接触金证据标签，也不依赖待优化权重 $\bm{w}$，不会改变目标函数关于 $\bm{w}$ 的凸性。
+若某路得分极差小于 $10^{-8}$，则将该路归一化向量整体置零。这一步只使用候选池内的冻结得分，既不接触金证据标签，也不依赖待优化权重 $\bm{w}$，因此不改变目标函数关于 $\bm{w}$ 的凸性。
 
 融合打分取概率单纯形 $\Delta_m$ 上的线性加权：
 \begin{equation}
@@ -137,12 +145,12 @@
 
 \subsection{问题均衡的 Pairwise Logistic 目标}
 
-设 $Q$ 是同时包含支持段落集合 $P_q$ 与非支持段落集合 $N_q=C_q\setminus P_q$ 的训练问题集。对每个正负段落对 $j=(q,d^+,d^-)$，定义得分差 $\bm{x}_j=\tilde{\bm{s}}(q,d^+)-\tilde{\bm{s}}(q,d^-)$ 以及问题均衡权重 $\rho_j=(|Q|\,|P_q|\,|N_q|)^{-1}$，满足 $\rho_j>0$ 且 $\sum_j\rho_j=1$。先在题内取均值再对题取均值，可防止证据较多或候选较多的题目在梯度里占据过高比重。优化问题写为：
+设 $Q$ 是同时包含支持段落集合 $P_q$ 与非支持段落集合 $N_q=C_q\setminus P_q$ 的训练问题集。对每个正负段落对 $j=(q,d^+,d^-)$，定义得分差 $\bm{x}_j=\tilde{\bm{s}}(q,d^+)-\tilde{\bm{s}}(q,d^-)$ 以及问题均衡权重 $\rho_j=(|Q|\,|P_q|\,|N_q|)^{-1}$，满足 $\rho_j>0$ 且 $\sum_j\rho_j=1$。先在题内取均值再对题取均值，可防止证据较多或候选较多的题目在梯度中占据过高比重。优化问题写为：
 \begin{equation}
   \min_{\bm{w}\in\Delta_m}\quad F(\bm{w})=\sum_j\rho_j\log\!\left(1+e^{-\bm{w}^\top\bm{x}_j}\right)+\frac{\lambda}{2}\|\bm{w}\|_2^2,\qquad \lambda>0.
   \label{eq:obj}
 \end{equation}
-在单纯形 $\Delta_m$ 上，$\|\bm{w}\|_2^2 = \|\bm{w}-\tfrac{1}{m}\bm{1}\|_2^2+\tfrac{1}{m}$，所以二次正则项在几何上把权重拉向均匀分布 $\tfrac{1}{m}\bm{1}$。
+在单纯形 $\Delta_m$ 上，$\|\bm{w}\|_2^2 = \|\bm{w}-\tfrac{1}{m}\bm{1}\|_2^2+\tfrac{1}{m}$，二次正则项在几何上将权重向均匀分布 $\tfrac{1}{m}\bm{1}$ 收缩。
 
 \subsection{强凸性与最优解唯一性}
 
@@ -163,8 +171,6 @@
   \]
   故 $\nabla^2 F(\bm{w})\succeq\lambda I\succ 0$，$F$ 在 $\mathbb{R}^m$ 上为 $\lambda$-强凸函数~\cite{boyd2004}。可行域 $\Delta_m$ 由有限个线性等式与不等式界定，是非空、闭、有界的紧凸集。连续函数在紧集上必达最小值；若存在两个不同最优点 $\bm{w}_1\neq\bm{w}_2$，强凸性蕴含 $F(\tfrac{\bm{w}_1+\bm{w}_2}{2})<\tfrac{1}{2}F(\bm{w}_1)+\tfrac{1}{2}F(\bm{w}_2)=F^*$，矛盾。因此全局最优解唯一。
 \end{proof}
-
-需要说明，这一结论针对的是冻结得分后的权重学习，不涵盖检索编码器的联合训练。
 
 \subsection{KKT 条件、强对偶与闭式相变阈值}
 
@@ -192,16 +198,16 @@
   直接求导得 $g'(\alpha)=-\sum_j\rho_j a_j\sigma(-(b_j+a_j\alpha))+\lambda(2\alpha-1)$。因 $g$ 为 $2\lambda$-强凸函数，$\alpha^*=0$ 最优当且仅当 $g'(0)\ge 0$，即 $-\sum_j\rho_j a_j\sigma(-b_j)-\lambda\ge 0$，整理即得式~\eqref{eq:lcrit}。将 $\bm{w}^*=(0,1)^\top$ 代入式~\eqref{eq:kkt} 的互补松弛与驻点条件即得 $\mu_2^*=0$、$\nu^*=-\partial_2 F(0,1)$ 及 $\mu_1^*=\partial_1 F(0,1)-\partial_2 F(0,1)=g'(0)$。
 \end{proof}
 
-边界解处的激活乘子 $\mu_1^*$ 具有清晰的灵敏度（影子价格）含义：它衡量的是在纯 Dense 端点强行提高单位 BM25 权重所付出的边际训练损失代价。
+边界解处的激活乘子 $\mu_1^*$ 具有清晰的灵敏度（影子价格）含义：它定量刻画了在纯 Dense 端点强行提高单位 BM25 权重所付出的边际训练损失代价。
 
 \subsection{最难证据凸代理目标（RQ4）}
 
-逐对平均损失 $F(\bm{w})$ 容易被题内较易命中的那条证据拉低，从而掩盖最难桥接证据的排序短板。为了直接面向完整证据覆盖，构造问题级最难正样本目标：
+逐对平均损失 $F(\bm{w})$ 容易被题内较易命中的证据拉低，从而掩盖最难桥接证据的排序短板。面向完整证据覆盖，构造问题级最难正样本目标：
 \begin{equation}
   F_{\mathrm{hard}}(\bm{w})=\frac{1}{|Q|}\sum_{q\in Q}\max_{d^+\in P_q}\left[\frac{1}{|N_q|}\sum_{d^-\in N_q}\log\!\left(1+e^{-\bm{w}^\top\bm{x}_{q,+,-}}\right)\right]+\frac{\lambda}{2}\|\bm{w}\|_2^2.
   \label{eq:fhard}
 \end{equation}
-对单条正样本 $d^+\in P_q$，其对负样本的平均 logistic 损失是凸函数；有限个凸函数的逐点最大值仍为凸函数，对所有问题求均值并加上 $\tfrac{\lambda}{2}\|\bm{w}\|_2^2$ 后，$F_{\mathrm{hard}}$ 仍是 $\lambda$-强凸函数，在 $\Delta_m$ 上同样存在唯一全局解。引入辅助变量 $\bm{t}\in\mathbb{R}^{|Q|}$，可以把非光滑的最大值改写为等价的 epigraph 锥规划：
+对单条正样本 $d^+\in P_q$，其对负样本的平均 logistic 损失是凸函数；有限个凸函数的逐点最大值仍为凸函数，对所有问题求均值并加上 $\tfrac{\lambda}{2}\|\bm{w}\|_2^2$ 后，$F_{\mathrm{hard}}$ 仍是 $\lambda$-强凸函数，在 $\Delta_m$ 上同样存在唯一全局解。引入辅助变量 $\bm{t}\in\mathbb{R}^{|Q|}$，可将非光滑最大值等价改写为 epigraph 锥规划：
 \begin{equation}
   \begin{aligned}
     \min_{\bm{w}\in\Delta_m,\;\bm{t}\in\mathbb{R}^{|Q|}}\quad & \frac{1}{|Q|}\sum_{q\in Q} t_q+\frac{\lambda}{2}\|\bm{w}\|_2^2 \\
@@ -213,7 +219,7 @@
 
 \subsection{标量参数化 PGD 与线性收敛界}
 
-在两路一维参数化 $g(\alpha)=F(\alpha,1-\alpha)$ 中，因为 $\sup_{t\in\mathbb{R}}\sigma(t)\sigma(-t)=\tfrac{1}{4}$，二阶导数夹在两个显式常数之间：
+在两路一维参数化 $g(\alpha)=F(\alpha,1-\alpha)$ 中，由 $\sup_{t\in\mathbb{R}}\sigma(t)\sigma(-t)=\tfrac{1}{4}$，二阶导数满足：
 \begin{equation}
   2\lambda \le g''(\alpha)=\sum_j\rho_j a_j^2\sigma(t_j)\sigma(-t_j)+2\lambda \le 2\lambda+\frac{1}{4}\sum_j\rho_j a_j^2=:\bar{L}.
 \end{equation}
@@ -226,17 +232,17 @@
 
 \subsection{Armijo 回溯线搜索与一般 \texorpdfstring{$m$}{m} 维单纯形投影 PGD}
 
-全局上界 $\bar{L}$ 在多通道或大方差特征下偏保守。为此，本文同时实现了 Armijo 回溯线搜索：每步从较激进的 $\eta_0=4/\bar{L}$（向量空间为 $4/L_{\mathrm{vec}}$）试探，按 $\beta=0.5$ 折半直至满足二次下降条件
+全局上界 $\bar{L}$ 在多通道或大方差特征下偏保守。为此，本文同时实现了 Armijo 回溯线搜索：每步从 $\eta_0=4/\bar{L}$（向量空间为 $4/L_{\mathrm{vec}}$）试探，按 $\beta=0.5$ 折半直至满足二次下降条件
 \[
   F(\bm{w}^+)\le F(\bm{w})+\nabla F(\bm{w})^\top(\bm{w}^+-\bm{w})+\frac{1}{2\eta}\|\bm{w}^+-\bm{w}\|_2^2.
 \]
-停止条件仍统一采用规范梯度映射 $\le 10^{-6}$，以保证精度可比。
+停止条件仍统一采用规范梯度映射 $\le 10^{-6}$，以保证求解精度一致。
 
 面向一般 $m$ 路检索融合，本文在 $\mathbb{R}^m$ 上实现基于排序的精确欧氏单纯形投影 $\Pi_{\Delta_m}$~\cite{duchi2008}：将向量 $\bm{v}$ 降序排列为 $\bm{u}$，找到最大索引 $\rho=\max\{j:u_j-\tfrac{1}{j}(\sum_{r=1}^j u_r-1)>0\}$，取阈值 $\theta=\tfrac{1}{\rho}(\sum_{r=1}^\rho u_r-1)$，输出 $w_i=\max(v_i-\theta,0)$。单步投影复杂度为 $O(m\log m)$，向量空间梯度 Lipschitz 上界取 $L_{\mathrm{vec}}=\lambda+\tfrac{1}{4}\sum_j\rho_j\|\bm{x}_j\|_2^2$。
 
 \subsection{参考求解器与计算复杂度}
 
-两路平滑问题的参考解由一维导数二分法给出：先验算端点 $g'(0)\ge 0$ 与 $g'(1)\le 0$，内点则利用 $g'$ 严格递增在 $10^{-12}$ 区间精度内求根。非光滑问题 $F_{\mathrm{hard}}$ 依据 Danskin 定理计算左右次导数 $[g_{\mathrm{hard},-}'(\alpha),\,g_{\mathrm{hard},+}'(\alpha)]$，同样用次微分二分求到 $10^{-12}$ 精度。通用凸优化核验使用 CVXPY 调用 CLARABEL（绝对间隙、相对间隙与可行性容差均设为 $10^{-10}$），在 100 题训练子集上分别核验二维原问题、四维单纯形问题及 $F_{\mathrm{hard}}$ 的 epigraph 形式。
+两路平滑问题的参考解由一维导数二分法给出：先检验端点 $g'(0)\ge 0$ 与 $g'(1)\le 0$，内点则利用 $g'$ 严格递增在 $10^{-12}$ 区间精度内求根。非光滑问题 $F_{\mathrm{hard}}$ 依据 Danskin 定理计算左右次导数 $[g_{\mathrm{hard},-}'(\alpha),\,g_{\mathrm{hard},+}'(\alpha)]$，同样用次微分二分求到 $10^{-12}$ 精度。通用凸优化核验使用 CVXPY 调用 CLARABEL（绝对间隙、相对间隙与可行性容差均设为 $10^{-10}$），在 100 题训练子集上分别核验二维原问题、四维单纯形问题及 $F_{\mathrm{hard}}$ 的 epigraph 形式。
 
 设总正负段落对数为 $M=\sum_{q\in Q}|P_q||N_q|$，单步全批梯度与损失求值复杂度为 $O(Mm)$，编码与优化解耦后，整个优化阶段在 CPU 上毫秒级完成。
 
@@ -244,14 +250,14 @@
 
 \subsection{数据集与固定划分}
 
-主实验采用 2WikiMultiHopQA~\cite{ho2020} 官方 Parquet 版本（修订版 \texttt{612bc503...}），官方训练集 167,454 题，开发集 12,576 题。预处理阶段核验每条支持事实的标题解析唯一性与句索引合法性，同一段落内的多条支持句合并去重（原始训练与开发集分别有 9,583 与 463 题含重复非金标候选标题，全部金证据标题均可唯一解析）。固定随机种子 \texttt{20261218}，从官方训练集抽取 1,000 题训练、300 题验证，从官方开发集抽取 500 题作为独立留出集（非官方盲测集）。每题含 10 个固定候选段落；500 道留出题包含 396 道两证据题（\texttt{compositional} 215 题、\texttt{comparison} 124 题、\texttt{inference} 57 题）和 104 道四证据题（全部为 \texttt{bridge\_comparison}）。训练前 100 题用于试跑与 CVXPY 核验。
+主实验采用 2WikiMultiHopQA~\cite{ho2020} 官方 Parquet 版本（修订版 \texttt{612bc503}），官方训练集 167,454 题，开发集 12,576 题。预处理阶段核验每条支持事实的标题解析唯一性与句索引合法性，同一段落内的多条支持句合并去重（原始训练与开发集分别有 9,583 与 463 题含重复非金标候选标题，全部金证据标题均可唯一解析）。固定随机种子 \texttt{20261218}，从官方训练集抽取 1,000 题训练、300 题验证，从官方开发集抽取 500 题作为独立留出集。每题含 10 个固定候选段落；500 道留出题包含 396 道两证据题（\texttt{compositional} 215 题、\texttt{comparison} 124 题、\texttt{inference} 57 题）和 104 道四证据题（全部为 \texttt{bridge\_comparison}）。训练前 100 题用于试跑与 CVXPY 核验。
 
 \subsection{冻结检索器、对比基线与选参纪律}
 
 两路主实验冻结以下得分通道：
 \begin{itemize}
   \item \textbf{BM25}：以原始问题文本为查询、候选标题拼接正文为文档，采用 Unicode 字母数字分词、casefold、查询词去重与题内局部 IDF，$k_1=1.2$，$b=0.75$。
-  \item \textbf{Dense}：冻结 \texttt{BAAI/bge-base-en-v1.5}~\cite{bge2023}（修订版 \texttt{a5beb1e3...}），最大长度 256 token，查询端添加模型指定英文检索前缀，段落端不加前缀，取 CLS 向量做 $L_2$ 归一化并计算余弦相似度。三个划分内均未出现极差低于 $10^{-8}$ 的退化得分。
+  \item \textbf{Dense}：冻结 \texttt{BAAI/bge-base-en-v1.5}~\cite{xiao2024}（修订版 \texttt{a5beb1e3}），最大长度 256 token，查询端添加模型指定英文检索前缀，段落端不加前缀，取 CLS 向量做 $L_2$ 归一化并计算余弦相似度。三个划分内均未出现极差低于 $10^{-8}$ 的退化得分。
 \end{itemize}
 
 基线涵盖 BM25-only（$\alpha=1$）、Dense-only（$\alpha=0$）、等权融合（$\alpha=0.5$）、常数 $k_0=60$ 的 RRF~\cite{cormack2009} 以及步长 0.01 的验证集网格。验证集网格与凸方法正则系数 $\lambda\in\{10^{-4},10^{-3},10^{-2},10^{-1}\}$ 均只在 300 题验证集上按 AllEvidence@6、Recall@6、更接近 0.5（或更小 $\lambda$）的顺序锁定，留出集仅在锁参后评估一次。同分排序按不含金标的固定顺序打破。
@@ -291,9 +297,12 @@
     Convex-hard（E6） & 0.2043 & \textbf{77.60} & \textbf{90.70} & \textbf{43.20} & \textbf{77.55} & \textbf{98.33} & \textbf{88.41} & \textbf{85.86} \\
     \bottomrule
   \end{tabular}
+
+  \vspace{2pt}
+  {\scriptsize 注：AllEv@6 为 AllEvidence@6 简称；HOP2@6 为 HOP2\_RECALL@6 简称（分母为 396 道两证据样本）。}
 \end{table}
 
-500 题中，等权融合、验证集网格、Convex-PGD 与 Convex-hard 完整覆盖的题数依次为 366、383、385 与 388 题。相对等权融合，Convex-PGD 在 48 题上由未覆盖转为完整覆盖、在 29 题上回退；Convex-hard 则有 37 题改善、15 题回退。表~\ref{tab:boot} 列出关键配对 bootstrap 比较（完整区间见附带实验结果）。
+500 题中，等权融合、验证集网格、Convex-PGD 与 Convex-hard 完整覆盖的题数依次为 366、383、385 与 388 题。相对等权融合，Convex-PGD 在 48 题上由未覆盖转为完整覆盖、在 29 题上回退；Convex-hard 则有 37 题改善、15 题回退。表~\ref{tab:boot} 列出关键配对 bootstrap 比较。
 
 \begin{table}[htbp]
   \centering
@@ -319,7 +328,7 @@
 
 主方法 Convex-PGD 在 AllEvidence@6 与 Recall@6 上均显著高于等权融合，并与 Dense-only 取得相同结果。验证集网格在验证集上达到 84.00\%（高于纯 Dense 的 82.67\%），但在留出集上主指标略低于 Convex-PGD 且置信区间跨零，仅在 Recall@1 与 MRR 等头部指标上占优。
 
-在 E6 扩展中，$F_{\mathrm{hard}}$ 的边界临界阈值为 $\lambda_{\mathrm{crit,hard}}=0.0377$，高于逐对平均损失的 0.0283，说明最难桥接证据对语义通道的依赖更强。验证集扫参中，$\lambda\in\{10^{-4},10^{-3},10^{-2}\}$ 均停在 $\alpha^*=0$（验证集 82.67\%），而 $\lambda=0.1$ 跨过阈值后得到内点解 $\alpha^*=0.2043$，验证集 AllEvidence@6 升至 83.00\%（Recall@6 为 93.75\%），因而被锁参规则自动选中。留出集上，Convex-hard 在全部 7 项指标上均拿到最高点估计，较 Convex-PGD 显著改善头部指标 Recall@1（+0.60 pp）与 MRR（+0.78 pp），不过主指标 AllEvidence@6 的 +0.60 pp 差值仍处于抽样波动范围内。
+在 E6 扩展中，$F_{\mathrm{hard}}$ 的边界临界阈值为 $\lambda_{\mathrm{crit,hard}}=0.0377$，高于逐对平均损失的 0.0283，说明最难桥接证据对语义通道的依赖更强。验证集扫参中，$\lambda\in\{10^{-4},10^{-3},10^{-2}\}$ 均停在 $\alpha^*=0$（验证集 82.67\%），而 $\lambda=0.1$ 跨过阈值后得到内点解 $\alpha^*=0.2043$，验证集 AllEvidence@6 升至 83.00\%（Recall@6 为 93.75\%），因而被锁参规则自动选中。留出集上，Convex-hard 在全部 7 项指标上均取得最高点估计，较 Convex-PGD 显著改善头部指标 Recall@1（+0.60 pp）与 MRR（+0.78 pp），主指标 AllEvidence@6 的 +0.60 pp 差值 95\% 置信区间跨零。
 
 \subsection{代理目标差异与题型拆解}
 
@@ -386,7 +395,7 @@
   \end{tabular}
 
   \vspace{2pt}
-  {\scriptsize 注：$^\dagger$ 表中数值按投影至 $[0,1]$ 后的可行权重核算，CVXPY 原始未投影解的最大 KKT 残差为 $9.13\times 10^{-11}$。}
+  {\scriptsize 注：目标差均以同规模一维导数二分为参考；$^\dagger$ 表中按投影至 $[0,1]$ 后的可行权重核算，CVXPY 原始未投影解最大 KKT 残差为 $9.13\times 10^{-11}$。}
 \end{table}
 
 \begin{figure}[htbp]
@@ -413,7 +422,7 @@
 
 \subsection{多路真单纯形、归一化消融与 5 折稳定性扩展}
 
-为回应两路模型可用一维搜索替代、题内归一化必要性以及单次划分方差三个问题，本文基于冻结分数缓存补充了三项扩展实验（图~\ref{fig:ext}）。
+为检验多维单纯形扩展、题内归一化条件数效应以及跨划分稳定性，基于冻结分数缓存补充了三项扩展实验（图~\ref{fig:ext}）。
 
 \begin{figure}[htbp]
   \centering
@@ -424,7 +433,7 @@
 
 \subsubsection{四路通道（\texorpdfstring{$m=4$}{m=4}）的真单纯形优化}
 
-在原有 \texttt{BM25-full} 与 \texttt{Dense (BGE)} 之外，新增两路无需重编码的词法/结构通道：仅基于段落标题计算的 \texttt{BM25-title}，以及查询词元覆盖率 \texttt{Token-overlap}。在四维单纯形 $\Delta_4$ 上，一维二分与网格枚举不再适用，必须使用多维单纯形投影或锥规划求解（表~\ref{tab:simplex4}）。
+在原有 \texttt{BM25-full} 与 \texttt{Dense (BGE)} 之外，新增两路无需重编码的词法/结构通道：仅基于段落标题计算的 \texttt{BM25-title}，以及查询词元覆盖率 \texttt{Token-overlap}。在四维单纯形 $\Delta_4$ 上，一维二分与网格枚举不再适用，需使用多维单纯形投影或锥规划求解（表~\ref{tab:simplex4}）。
 
 \begin{table}[htbp]
   \centering
@@ -440,12 +449,16 @@
     PGD（回溯，$N=1000$） & $10^{-4}$ & 61 & $(0.0000,\; 0.0612,\; 0.0000,\; 0.9388)$ & 245.94 & 0 & $6.69\times10^{-7}$ \\
     PGD（固定步长，$N=1000$） & $0.1$ & 39 & $(0.1139,\; 0.3881,\; 0.0000,\; 0.4980)$ & 119.85 & $3.37\times10^{-12}$ & $5.54\times10^{-7}$ \\
     PGD（回溯，$N=1000$） & $0.1$ & 5 & $(0.1139,\; 0.3881,\; 0.0000,\; 0.4980)$ & 23.66 & 0 & $1.48\times10^{-7}$ \\
+    PGD（回溯，$N=100$） & $10^{-4}$ & 58 & $(0.0000,\; 0.0642,\; 0.0000,\; 0.9358)$ & 37.82 & $2.69\times10^{-11}$ & $6.22\times10^{-7}$ \\
     CVXPY 4D（$N=100$） & $10^{-4}$ & 31 & $(0.0000,\; 0.0641,\; 0.0000,\; 0.9359)$ & 265.57 & 0 & $1.21\times10^{-12}$ \\
     \bottomrule
   \end{tabular}
+
+  \vspace{2pt}
+  {\scriptsize 注：$N=1000$ 行以回溯单纯形 PGD 为目标差参考，$N=100$ 行以 CVXPY 4D 为参考。}
 \end{table}
 
-结果呈现两点清晰特征。算法层面（图~\ref{fig:ext}a），多通道耦合使固定步长单纯形 PGD 在 $\lambda=10^{-4}$ 下需要 257 步（788.8 ms），而 Armijo 回溯把迭代压到 61 步（245.9 ms，加速 3.2 倍），在 $\lambda=0.1$ 下从 39 步压到 5 步（加速 5.1 倍），且两者在 100 题子集上均与四维 CVXPY/CLARABEL 一致（目标差 $<3.3\times 10^{-11}$）。检索层面，锁定 $\lambda=10^{-4}$ 后，单纯形投影自动将 \texttt{BM25-full} 和 \texttt{Token-overlap} 精确置零，同时保留 6.12\% 的 \texttt{BM25-title} 权重（标题匹配单路 MRR 达 99.23\%、Recall@1 达 44.15\%）。留出集上，Convex-Simplex-4D 的 AllEvidence@6 为 76.60\%，较四路等权融合（69.00\%）高出 \textbf{7.60 个百分点}（95\% CI：\texttt{[3.80, 11.40]}），相对纯 Dense 显著提升了 Recall@1（+0.35 pp，95\% CI：\texttt{[0.05, 0.75]}）与 MRR（+0.47 pp，95\% CI：\texttt{[0.13, 0.93]}），而 AllEvidence@6 略低 0.40 pp（2 题，95\% CI：\texttt{[-1.00, 0.00]}）。
+算法层面（图~\ref{fig:ext}a），多通道耦合使固定步长单纯形 PGD 在 $\lambda=10^{-4}$ 下需要 257 步（788.78 ms），而 Armijo 回溯将迭代压至 61 步（245.94 ms，步数减少 4.2 倍，耗时加速 3.2 倍）；在 $\lambda=0.1$ 下从 39 步压至 5 步（步数减少 7.8 倍，耗时加速 5.1 倍），且在 100 题子集上与四维 CVXPY/CLARABEL 一致（目标差 $2.69\times 10^{-11}$）。检索层面，锁定 $\lambda=10^{-4}$ 后，单纯形投影自动将 \texttt{BM25-full} 和 \texttt{Token-overlap} 精确置零，同时保留 6.12\% 的 \texttt{BM25-title} 权重（标题匹配单路 MRR 达 99.23\%、Recall@1 达 44.15\%）。留出集上，Convex-Simplex-4D 的 AllEvidence@6 为 76.60\%，较四路等权融合（69.00\%）高出 \textbf{7.60 个百分点}（95\% CI：\texttt{[3.80, 11.40]}），相对纯 Dense 显著提升了 Recall@1（+0.35 pp，95\% CI：\texttt{[0.05, 0.75]}）与 MRR（+0.47 pp，95\% CI：\texttt{[0.13, 0.93]}），AllEvidence@6 差值为 $-0.40$ pp（2 题，95\% CI：\texttt{[-1.00, 0.00]}）。
 
 \subsubsection{得分归一化与优化条件数消融}
 
@@ -466,6 +479,9 @@
     未归一化原始分 & $10^{-4}$ & $-1.1299$ & 4.3425 & 0.5057 & 42 / 35 & 65.00 & 65.00 & 93.60 \\
     \bottomrule
   \end{tabular}
+
+  \vspace{2pt}
+  {\scriptsize 注：AE@6 为留出集 AllEvidence@6（\%）；PGD 步数列分别对应验证集锁定 $\lambda$ 与固定 $\lambda=0.1$ 时的迭代次数。}
 \end{table}
 
 不做题内归一化时，BM25 原始分值比 BGE 余弦相似度高一个数量级，导致 Lipschitz 上界 $\bar{L}$ 膨胀 117.5 倍（从 0.0369 升至 4.3425），PGD 迭代增至 42 步，临界阈值变为负值（$-1.13$），且留出集 AllEvidence@6 骤降至 65.00\%（下降 12.00 个百分点）。Z-Score 与 Min--Max 的留出集覆盖接近（76.80\% 对 77.00\%），但 Z-Score 的 $\bar{L}$ 仍大 15.8 倍，说明题内 Min--Max 归一化在优化条件数与检索精度上均表现稳健。
@@ -476,29 +492,29 @@
 \begin{itemize}
   \item 临界阈值高度稳定：5 折均值 $\lambda_{\mathrm{crit}}=0.0280\pm 0.0017$，$\lambda_{\mathrm{crit,hard}}=0.0371\pm 0.0029$。
   \item \textbf{Convex-PGD} 在全部 5 折中均锁定 $\alpha^*=0$（零方差，留出集 AllEvidence@6 为 \textbf{77.00\% $\pm$ 0.00\%}；内点 $\lambda=0.1$ 时 $\alpha^*=0.3066\pm 0.0080$）。
-  \item \textbf{验证集网格} 跨折波动较大，$\alpha_{\mathrm{grid}}^*$ 在 $[0.02, 0.16]$ 之间跳动（均值 $0.096\pm 0.063$），虽然折内验证均值最高（82.77\% $\pm$ 1.37\%），留出集均值却偏低（\textbf{76.80\% $\pm$ 0.24\%}）。
-  \item \textbf{Convex-hard} 在 3 折中选择 $\alpha^*=0$、在 2 折中选择 $\alpha^*\approx 0.20$，跨折留出集均值最高（\textbf{77.16\% $\pm$ 0.26\%}），同时也说明主划分上 +0.60 pp 的领先存在一定折间敏感性。
+  \item \textbf{验证集网格} 跨折波动较大，$\alpha_{\mathrm{grid}}^*$ 在 $[0.02, 0.16]$ 之间跳动（均值 $0.096\pm 0.063$），折内验证均值最高（82.77\% $\pm$ 1.37\%），留出集均值偏低（\textbf{76.80\% $\pm$ 0.24\%}）。
+  \item \textbf{Convex-hard} 在 3 折中锁定 $\alpha^*=0$、在 2 折中锁定 $\alpha^*\approx 0.20$，跨折留出集均值最高（\textbf{77.16\% $\pm$ 0.26\%}），显示不同验证划分下正则锁参可在边界与内点间切换。
 \end{itemize}
 
 \subsection{典型排序案例与算力实测}
 
 抽取两个留出集案例可看出全局权重的逐题取舍：在问题 {\small\texttt{146c16520bdd11eba7f7acde48001122}}（查询电影 \textit{Barracuda} 导演及其就学经历）上，等权融合将两条证据排在第 1 和第 7 位，Convex-PGD 排在第 1 和第 5 位，完整覆盖由 0 变为 1；而在问题 {\small\texttt{9e0009f60baf11ebab90acde48001122}}（追踪 Mithridates II of Commagene 的外祖母）上，Convex-PGD 把首条证据推到第 1 位，但第二条落到第 7 位，等权融合排在第 3 和第 6 位反而找全证据。
 
-全部计算在单台 Intel Xeon Gold 6133 CPU 服务器上离线完成（8 线程，batch size 16），软件栈为 Python 3.10.20、PyTorch 2.7.1、Transformers 4.43.3、NumPy 1.26.4、SciPy 1.15.3、CVXPY 1.6.5 与 CLARABEL 0.10.0（预处理使用 Python 3.11 与 PyArrow 26.0.1），数据和模型三份大文件均通过发布方 SHA256 校验。100 题试跑的 BM25 与 Dense 评分耗时分别为 0.07 s 与 29.44 s（峰值 RSS 1.48 GiB）；全部 1,800 题（18,000 候选段落）分别耗时 1.21 s 与 496.91 s（峰值 RSS 2.10 GiB）；主评估、四路单纯形、归一化消融与 5 折交叉验证总耗时约 70 秒。
+全部计算在单台 Intel Xeon Gold 6133 CPU 服务器上离线完成（8 线程，batch size 16），软件栈为 Python 3.10.20、PyTorch 2.7.1、Transformers 4.43.3、NumPy 1.26.4、SciPy 1.15.3、CVXPY 1.6.5 与 CLARABEL 0.10.0（预处理使用 Python 3.11 与 PyArrow 26.0.1），数据和模型三份大文件均通过发布方 SHA256 校验。100 题试跑的 BM25 与 Dense 评分耗时分别为 0.07 s 与 29.44 s（峰值 RSS 1.48 GiB）；全部 1,800 题（18,000 候选段落）分别耗时 1.21 s 与 496.91 s（峰值 RSS 2.10 GiB）；主评估（24 s）与三项扩展实验（44 s）合计耗时约 68 秒。
 
 \section{局限性与结论}
 
-\noindent\textbf{局限性：} 实验范围限定在 2WikiMultiHopQA 的固定 10 候选段落池和本地轻量词法/BGE 编码器，未涉及全语料开放域召回上限与下游大语言模型生成问答的 EM/F1。500 道留出题取自官方开发集，配对 bootstrap 刻画的是该留出集内的逐题方差，未覆盖跨编码器或跨数据集波动。由于 MuSiQue-Ans~\cite{trivedi2022} 官方发布端点在当前网络下直连超时且第三方镜像缺少可核对的官方校验值，本文未纳入未校验数据（代码已保留完整读取与评测接口）。另外，静态全局权重无法兼顾每道题的词法与语义偏好，在保持凸性的前提下按问题特征条件化学习权重是值得继续探索的方向。
+\noindent\textbf{局限性：} 实验设定于 2WikiMultiHopQA 的固定 10 候选段落池和本地冻结检索器，未测量全语料开放域召回上限与下游大语言模型生成问答的 EM/F1。500 道留出题取自官方开发集，配对 bootstrap 刻画的是该留出集内的逐题方差，未覆盖跨编码器或跨数据集波动。由于 MuSiQue-Ans~\cite{trivedi2022} 官方发布端点在当前网络下直连超时且第三方镜像缺少可核对的官方校验值，本文未纳入未校验数据（代码已保留完整读取与评测接口）。此外，静态全局权重无法兼顾每道题的词法与语义偏好，在保持凸性的前提下按问题特征条件化学习权重是值得继续探索的方向。
 
 \vspace{4pt}
-\noindent\textbf{结论：} 冻结检索得分后，概率单纯形上的正则化 pairwise logistic 与最难证据代理 $F_{\mathrm{hard}}$ 均为强凸优化问题，存在唯一全局解且满足强对偶。由 KKT 驻点条件导出的闭式临界阈值 $\lambda_{\mathrm{crit}}$ 准确解释了边界解与内点解的相变机理。标量 PGD、Armijo 回溯 PGD、一般 $m$ 维单纯形投影 PGD 与二分法、CVXPY 锥规划在两路边界、两路内点及四路真单纯形工况下均高度一致；在四路融合上，回溯线搜索把单纯形 PGD 迭代步数压缩 4 至 8 倍。2WikiMultiHopQA 留出集上，Convex-PGD（77.00\%）显著优于等权融合（+3.80 pp）且 5 折划分零方差；Convex-hard（77.60\%，5 折均值 77.16\%）在提升头部排序的同时取得最高覆盖点估计；归一化消融则从条件数与准确率两方面验证了题内归一化的必要性。
+\noindent\textbf{结论：} 冻结检索得分后，概率单纯形上的正则化 pairwise logistic 与最难证据代理 $F_{\mathrm{hard}}$ 均为强凸优化问题，存在唯一全局解且满足强对偶。由 KKT 驻点条件导出的闭式临界阈值 $\lambda_{\mathrm{crit}}$ 准确解释了边界解与内点解的相变机理。标量 PGD、Armijo 回溯 PGD、一般 $m$ 维单纯形投影 PGD 与二分法、CVXPY 锥规划在两路边界、两路内点及四路真单纯形工况下均高度一致；在四路融合上，回溯线搜索使单纯形 PGD 迭代步数减少 4.2 至 7.8 倍。2WikiMultiHopQA 留出集上，Convex-PGD（77.00\%）显著优于等权融合（+3.80 pp）且 5 折划分零方差；Convex-hard（77.60\%，5 折均值 77.16\%）在提升头部排序的同时取得最高覆盖点估计；归一化消融则从条件数与准确率两方面验证了题内归一化的必要性。
 
 \begin{thebibliography}{9}
   \small
   \bibitem{ho2020}
   Ho, X., Duong Nguyen, A.-K., Sugawara, S., \& Aizawa, A. (2020).
   Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps.
-  \textit{Proceedings of COLING 2020}, 6609--6625.\\
+  \textit{Proceedings of the 28th International Conference on Computational Linguistics (COLING 2020)}, 6609--6625.\\
   \url{https://aclanthology.org/2020.coling-main.580/}
 
   \bibitem{boyd2004}
@@ -509,24 +525,25 @@
   \bibitem{cormack2009}
   Cormack, G. V., Clarke, C. L. A., \& B\"{u}ttcher, S. (2009).
   Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods.
-  \textit{Proceedings of SIGIR 2009}, 758--759.
+  \textit{Proceedings of the 32nd International ACM SIGIR Conference (SIGIR 2009)}, 758--759.\\
   \url{https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}
 
-  \bibitem{bge2023}
-  Beijing Academy of Artificial Intelligence. (2023).
-  \textit{BGE-base-en-v1.5} Model Card.
-  \url{https://huggingface.co/BAAI/bge-base-en-v1.5}
+  \bibitem{xiao2024}
+  Xiao, S., Liu, Z., Zhang, P., Muennighoff, N., Lian, D., \& Nie, J.-Y. (2024).
+  C-Pack: Packed Resources For General Chinese Embeddings.
+  \textit{Proceedings of the 47th International ACM SIGIR Conference (SIGIR 2024)}.
+  Model: \url{https://huggingface.co/BAAI/bge-base-en-v1.5}
 
   \bibitem{trivedi2022}
   Trivedi, H., Balasubramanian, N., Khot, T., \& Sabharwal, A. (2022).
   MuSiQue: Multihop Questions via Single-hop Question Composition.
-  \textit{Transactions of the Association for Computational Linguistics}, 10, 539--554.
+  \textit{Transactions of the Association for Computational Linguistics}, 10, 539--554.\\
   \url{https://aclanthology.org/2022.tacl-1.31/}
 
   \bibitem{duchi2008}
   Duchi, J., Shalev-Shwartz, S., Singer, Y., \& Chandra, T. (2008).
   Efficient Projections onto the $\ell_1$-Ball for Learning in High Dimensions.
-  \textit{Proceedings of ICML 2008}, 272--279.
+  \textit{Proceedings of the 25th International Conference on Machine Learning (ICML 2008)}, 272--279.
 \end{thebibliography}
 
 \appendix
@@ -569,6 +586,6 @@ Input:  vector $\bm{v} \in \mathbb{R}^m$
 
 \subsection{复现说明}
 
-按附带说明文档配置环境后，运行 \texttt{python -m unittest discover -s tests -v} 可验证 8 项核心单元测试（涵盖标签去重、BM25 归一化、有限差分梯度、强凸性、单纯形投影、回溯线搜索、临界阈值、最难证据 epigraph 与四维单纯形 CVXPY 一致性）；运行 \texttt{bash scripts/run\_experiment.sh 2wiki} 即可端到端复现数据划分、评分缓存、主评估、三项扩展实验及全部图表。完整源码、单元测试、冻结分数缓存与矢量图已开源至 \url{https://github.com/Gump111458785/ConvexRAG}（源码位于 \texttt{convexrag/} 与 \texttt{tests/} 目录，实验汇总表与图表位于 \texttt{runs/2wiki/results/} 目录）。
+按附带说明文档配置环境后，运行 {\small\texttt{python -m unittest discover -s tests -v}} 可验证 8 项核心单元测试（涵盖标签去重、BM25 归一化、有限差分梯度、强凸性、单纯形投影、回溯线搜索、临界阈值、最难证据 epigraph 与四维单纯形 CVXPY 一致性）；运行 {\small\texttt{bash scripts/run\_experiment.sh 2wiki}} 即可端到端复现数据划分、评分缓存、主评估、三项扩展实验及全部图表。完整源码、单元测试、冻结分数缓存与矢量图已开源至 \url{https://github.com/Gump111458785/ConvexRAG}（源码位于 \texttt{convexrag/} 与 \texttt{tests/} 目录，实验汇总表与图表位于 \texttt{runs/2wiki/results/} 目录）。
 
 \end{document}

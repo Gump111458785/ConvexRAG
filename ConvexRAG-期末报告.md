@@ -7,9 +7,7 @@
 
 ## 摘要
 
-多跳检索增强生成（RAG）要把同一问题的多段关联证据同时排进有限的上下文窗口。本文冻结 BM25 与 Dense 两路检索器，把融合权重学习写成概率单纯形约束下的正则化 pairwise logistic 优化问题，并进一步构建面向每题最难支持证据的非光滑凸代理目标 $F_{\mathrm{hard}}$。通过 Hessian 正定下界与单纯形紧性，证明原目标满足 $\lambda$-强凸性并存在唯一全局最优解；由 Slater 条件得到强对偶和 KKT 充要条件，进而导出边界解转向内点解的闭式正则阈值 $\lambda_{\mathrm{crit}}$。求解端实现了标量投影梯度下降（PGD）、Armijo 回溯线搜索 PGD、一般 $m$ 维排序式单纯形投影 PGD [6]、一维导数与次微分二分法，以及 CVXPY/CLARABEL 锥规划核验。
-
-在 2WikiMultiHopQA [1] 固定候选池的 1,000 道训练题上，验证集选定的 $\lambda=10^{-4}$ 低于临界阈值 $\lambda_{\mathrm{crit}}=0.0283$，各求解器一致收束到边界解 $\alpha^*=0$（100 题子集与 CVXPY 吻合）；当 $\lambda=0.1$ 跨过阈值进入内点区，五类求解器同样收敛至同一解 $\alpha^*\approx 0.3061$，步数差异与理论收缩因子吻合。500 道独立留出题上，Convex-PGD 的完整证据覆盖率（**AllEvidence@6**）为 **77.00%**，比等权融合高 **3.80 个百分点**（配对 bootstrap 95% CI：`[0.40, 7.20]`），与 Dense-only 相同，相对验证集网格高 0.40 个百分点（95% CI：`[-1.40, 2.20]`）。按题型拆解发现，Dense 在需要桥接推理的 `bridge_comparison`（四段证据）和 `compositional` 题上大幅领先 BM25，这是全局权重倾向语义通道的直接原因。最难证据代理 Convex-hard 在验证集自动锁定 $\lambda=0.1$ 的内点解 $\alpha^*=0.2043$，留出集 AllEvidence@6 达到 **77.60%**（较等权融合高 4.40 个百分点，95% CI：`[1.60, 7.20]`），且 Recall@1 与 MRR 相对 Convex-PGD 分别提升 0.60 与 0.78 个百分点（95% CI 均不含零），但 5 折交叉验证显示其主指标相对 Convex-PGD 的平均优势较温和（77.16% ± 0.26% 对 77.00% ± 0.00%）。扩展至四路通道（$m=4$）的真单纯形实验表明，排序式单纯形投影 PGD 能自动将冗余通道置零并保留 6.12% 的标题匹配权重，较四路等权融合提升 7.60 个百分点；加入回溯线搜索后迭代数减少 4 至 8 倍。归一化消融进一步证实，不做题内归一化会使 Lipschitz 上界膨胀 117.5 倍，并将留出集 AllEvidence@6 拉低 12.00 个百分点。
+多跳检索增强生成（RAG）要求将同一问题的多段关联证据同时排入有限上下文窗口，固定等权融合难以适配词法与语义检索器的强度差异。本文在冻结检索器参数与固定候选池的设定下，将混合检索权重学习建模为概率单纯形约束下的正则化 pairwise logistic 凸优化问题，并构造面向每题最难支持证据的非光滑凸代理目标 $F_{\mathrm{hard}}$。理论上，由 Hessian 正定下界与单纯形紧性证明目标函数的 $\lambda$-强凸性与唯一全局最优解，利用 Slater 条件建立强对偶与 KKT 充要条件，并从驻点条件导出边界解向内点解转变的闭式正则阈值 $\lambda_{\mathrm{crit}}$；算法上，实现了标量投影梯度下降（PGD）、Armijo 回溯线搜索 PGD、一般 $m$ 维排序式单纯形投影 PGD [6]、一维导数/次微分二分法与 CVXPY/CLARABEL 锥规划核验。在 2WikiMultiHopQA [1] 上，全训练集（1,000 题）验证集锁定的 $\lambda=10^{-4}$ 低于阈值 $\lambda_{\mathrm{crit}}=0.0283$，各求解器一致收敛至边界解 $\alpha^*=0$，而在 $\lambda=0.1$ 内点工况下亦一致收敛至 $\alpha^*\approx 0.3061$，收敛速度与理论收缩界吻合。在 500 道独立留出题上，Convex-PGD 的完整证据覆盖率（AllEvidence@6）达到 77.00%，较等权融合提高 3.80 个百分点（95% CI：`[0.40, 7.20]`），5 折交叉验证零方差；题型拆解表明 Dense 在隐式桥接类问题上的显著优势主导了全局权重。最难证据代理 Convex-hard 锁定内点解 $\alpha^*=0.2043$，留出集 AllEvidence@6 达 77.60%（5 折均值 77.16% ± 0.26%），且 Recall@1 与 MRR 相对 Convex-PGD 分别提升 0.60 与 0.78 个百分点。进一步地，四路通道（$m=4$）真单纯形实验验证了排序式投影自动剔除冗余通道的能力（较四路等权提升 7.60 个百分点，回溯线搜索使迭代步数减少 4.2 至 7.8 倍），归一化消融则表明不做题内归一化会使 Lipschitz 上界膨胀 117.5 倍并使留出集覆盖下降 12.00 个百分点。
 
 **关键词**：凸优化；投影梯度下降；KKT 条件；多跳问答；混合检索；完整证据覆盖
 
@@ -326,7 +324,7 @@ $$
 1. Ho, X., Duong Nguyen, A.-K., Sugawara, S., & Aizawa, A. (2020). Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps. *Proceedings of COLING 2020*, 6609–6625. https://aclanthology.org/2020.coling-main.580/
 2. Boyd, S., & Vandenberghe, L. (2004). *Convex Optimization*. Cambridge University Press. https://web.stanford.edu/~boyd/cvxbook/
 3. Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. *Proceedings of SIGIR 2009*, 758–759. https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf
-4. Beijing Academy of Artificial Intelligence. (2023). *BGE-base-en-v1.5* Model Card. https://huggingface.co/BAAI/bge-base-en-v1.5
+4. Xiao, S., Liu, Z., Zhang, P., Muennighoff, N., Lian, D., & Nie, J.-Y. (2024). C-Pack: Packed Resources For General Chinese Embeddings. *Proceedings of the 47th International ACM SIGIR Conference (SIGIR 2024)*. Model: https://huggingface.co/BAAI/bge-base-en-v1.5
 5. Trivedi, H., Balasubramanian, N., Khot, T., & Sabharwal, A. (2022). MuSiQue: Multihop Questions via Single-hop Question Composition. *Transactions of the Association for Computational Linguistics*, 10, 539–554. https://aclanthology.org/2022.tacl-1.31/
 6. Duchi, J., Shalev-Shwartz, S., Singer, Y., & Chandra, T. (2008). Efficient Projections onto the $\ell_1$-Ball for Learning in High Dimensions. *Proceedings of ICML 2008*, 272–279.
 
