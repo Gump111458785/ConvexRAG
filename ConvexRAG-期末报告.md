@@ -2,6 +2,9 @@
 
 **Convex Optimization for Learning Hybrid Retrieval Weights in Multi-hop Retrieval-Augmented Generation**
 
+**姓名**：冯甘雨　　**学号**：2634082　　**课程**：凸优化理论期末报告  
+**开源仓库**：https://github.com/Gump111458785/ConvexRAG
+
 ## 摘要
 
 多跳检索增强生成（RAG）要把同一问题的多段关联证据同时排进有限的上下文窗口。本文冻结 BM25 与 Dense 两路检索器，把融合权重学习写成概率单纯形约束下的正则化 pairwise logistic 优化问题，并进一步构建面向每题最难支持证据的非光滑凸代理目标 $F_{\mathrm{hard}}$。通过 Hessian 正定下界与单纯形紧性，证明原目标满足 $\lambda$-强凸性并存在唯一全局最优解；由 Slater 条件得到强对偶和 KKT 充要条件，进而导出边界解转向内点解的闭式正则阈值 $\lambda_{\mathrm{crit}}$。求解端实现了标量投影梯度下降（PGD）、Armijo 回溯线搜索 PGD、一般 $m$ 维排序式单纯形投影 PGD [6]、一维导数与次微分二分法，以及 CVXPY/CLARABEL 锥规划核验。
@@ -365,4 +368,4 @@ return alpha_t
 
 ### A.3 复现命令与产物索引
 
-按附带说明文档配置环境后，运行 `python -m unittest discover -s tests -v` 可验证 8 项核心单元测试（涵盖标签去重、BM25 归一化、有限差分梯度、强凸性、单纯形投影、回溯线搜索、临界阈值、最难证据 epigraph 与四维单纯形 CVXPY 一致性）；运行 `bash scripts/run_experiment.sh 2wiki` 即可端到端复现数据划分、评分缓存、主评估、三项扩展实验及全部图表。源码与测试脚本位于交付包的 `convexrag/` 与 `tests/` 目录，实验汇总表与矢量图保存在 `runs/2wiki/results/` 目录。
+按附带说明文档配置环境后，运行 `python -m unittest discover -s tests -v` 可验证 8 项核心单元测试（涵盖标签去重、BM25 归一化、有限差分梯度、强凸性、单纯形投影、回溯线搜索、临界阈值、最难证据 epigraph 与四维单纯形 CVXPY 一致性）；运行 `bash scripts/run_experiment.sh 2wiki` 即可端到端复现数据划分、评分缓存、主评估、三项扩展实验及全部图表。完整源码、单元测试、冻结分数缓存与矢量图已开源至 https://github.com/Gump111458785/ConvexRAG （源码位于 `convexrag/` 与 `tests/` 目录，实验汇总表与图表位于 `runs/2wiki/results/` 目录）。

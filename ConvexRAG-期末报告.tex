@@ -71,12 +71,13 @@
 
 \hypersetup{
   pdftitle={基于约束凸优化的多跳 RAG 混合检索权重学习},
+  pdfauthor={冯甘雨 (2634082)},
   pdfsubject={凸优化理论课程期末报告}
 }
 
 \begin{document}
 \thispagestyle{plain}
-\enlargethispage{1\baselineskip}
+\enlargethispage{2\baselineskip}
 
 % Title block (classic single-column academic header)
 \begin{center}
@@ -84,7 +85,9 @@
   \vspace{5pt}
   {\normalsize\color{black!75} Convex Optimization for Learning Hybrid Retrieval Weights in Multi-hop Retrieval-Augmented Generation\par}
   \vspace{6pt}
-  {\small 凸优化理论课程期末报告 \quad $\cdot$ \quad 2026 年 12 月\par}
+  {\small 姓名：冯甘雨 \quad 学号：2634082 \quad $\cdot$ \quad 凸优化理论课程期末报告 \quad $\cdot$ \quad 2026 年 12 月\par}
+  \vspace{3pt}
+  {\footnotesize 开源代码与实验仓库：\url{https://github.com/Gump111458785/ConvexRAG}\par}
 \end{center}
 \vspace{2pt}
 
@@ -566,6 +569,6 @@ Input:  vector $\bm{v} \in \mathbb{R}^m$
 
 \subsection{复现说明}
 
-按附带说明文档配置环境后，运行 \texttt{python -m unittest discover -s tests -v} 可验证 8 项核心单元测试（涵盖标签去重、BM25 归一化、有限差分梯度、强凸性、单纯形投影、回溯线搜索、临界阈值、最难证据 epigraph 与四维单纯形 CVXPY 一致性）；运行 \texttt{bash scripts/run\_experiment.sh 2wiki} 即可端到端复现数据划分、评分缓存、主评估、三项扩展实验及全部图表。源码与测试脚本位于交付包的 \texttt{convexrag/} 与 \texttt{tests/} 目录，实验汇总表与矢量图保存在 \texttt{runs/2wiki/results/} 目录。
+按附带说明文档配置环境后，运行 \texttt{python -m unittest discover -s tests -v} 可验证 8 项核心单元测试（涵盖标签去重、BM25 归一化、有限差分梯度、强凸性、单纯形投影、回溯线搜索、临界阈值、最难证据 epigraph 与四维单纯形 CVXPY 一致性）；运行 \texttt{bash scripts/run\_experiment.sh 2wiki} 即可端到端复现数据划分、评分缓存、主评估、三项扩展实验及全部图表。完整源码、单元测试、冻结分数缓存与矢量图已开源至 \url{https://github.com/Gump111458785/ConvexRAG}（源码位于 \texttt{convexrag/} 与 \texttt{tests/} 目录，实验汇总表与图表位于 \texttt{runs/2wiki/results/} 目录）。
 
 \end{document}
