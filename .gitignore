@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+inputs/
+*.zip
+*.aux
+*.out
+ConvexRAG-期末报告.log
+
+# Ignore raw/temporary run artifacts; keep manifest, score cache, and results/
+runs/*/selected.jsonl
+runs/*/score_chunks/
+runs/*/matplotlib/
+runs/*/pilot_scores.npz
+runs/*/replay/

@@ -1,0 +1,396 @@
+[
+  {
+    "solver": "PGD",
+    "training_size": 1000,
+    "questions_used": 1000,
+    "questions_skipped": 0,
+    "pairs": 17632,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.48563209127209334,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 1,
+    "seconds": 0.0036096719559282064,
+    "status": "converged",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.16210003081979318,
+      "mu": [
+        0.028197421674687473,
+        0.0
+      ]
+    },
+    "details": {
+      "tolerance": 1e-06,
+      "lipschitz_upper_bound": 0.036946978516559544
+    }
+  },
+  {
+    "solver": "PGD (backtracking)",
+    "training_size": 1000,
+    "questions_used": 1000,
+    "questions_skipped": 0,
+    "pairs": 17632,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.48563209127209334,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 1,
+    "seconds": 0.005881863064132631,
+    "status": "converged",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.16210003081979318,
+      "mu": [
+        0.028197421674687473,
+        0.0
+      ]
+    },
+    "details": {
+      "tolerance": 1e-06,
+      "lipschitz_upper_bound": 0.036946978516559544,
+      "initial_step": 108.26325076101176,
+      "beta": 0.5,
+      "backtracks": 2
+    }
+  },
+  {
+    "solver": "PGD (simplex)",
+    "training_size": 1000,
+    "questions_used": 1000,
+    "questions_skipped": 0,
+    "pairs": 17632,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.48563209127209334,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 6,
+    "seconds": 0.022284202044829726,
+    "status": "converged",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.16210003081979318,
+      "mu": [
+        0.028197421674687473,
+        0.0
+      ]
+    },
+    "details": {
+      "tolerance": 1e-06,
+      "vector_lipschitz": 0.19296854167917332,
+      "weights": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "solver": "Bisection",
+    "training_size": 1000,
+    "questions_used": 1000,
+    "questions_skipped": 0,
+    "pairs": 17632,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.48563209127209334,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 0,
+    "seconds": 0.0018513379618525505,
+    "status": "left_endpoint",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.16210003081979318,
+      "mu": [
+        0.028197421674687473,
+        0.0
+      ]
+    },
+    "details": {}
+  },
+  {
+    "solver": "Training grid",
+    "training_size": 1000,
+    "questions_used": 1000,
+    "questions_skipped": 0,
+    "pairs": 17632,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.48563209127209334,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 101,
+    "seconds": 0.08714599197264761,
+    "status": "enumerated",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.16210003081979318,
+      "mu": [
+        0.028197421674687473,
+        0.0
+      ]
+    },
+    "details": {}
+  },
+  {
+    "solver": "PGD",
+    "training_size": 100,
+    "questions_used": 100,
+    "questions_skipped": 0,
+    "pairs": 1792,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.4978181079818862,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 1,
+    "seconds": 0.0005594029789790511,
+    "status": "converged",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.15135061525394608,
+      "mu": [
+        0.01544943866173068,
+        0.0
+      ]
+    },
+    "details": {
+      "tolerance": 1e-06,
+      "lipschitz_upper_bound": 0.03998934479137333
+    }
+  },
+  {
+    "solver": "PGD (backtracking)",
+    "training_size": 100,
+    "questions_used": 100,
+    "questions_skipped": 0,
+    "pairs": 1792,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.4978181079818862,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 1,
+    "seconds": 0.0009471600642427802,
+    "status": "converged",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.15135061525394608,
+      "mu": [
+        0.01544943866173068,
+        0.0
+      ]
+    },
+    "details": {
+      "tolerance": 1e-06,
+      "lipschitz_upper_bound": 0.03998934479137333,
+      "initial_step": 100.0266451192993,
+      "beta": 0.5,
+      "backtracks": 2
+    }
+  },
+  {
+    "solver": "PGD (simplex)",
+    "training_size": 100,
+    "questions_used": 100,
+    "questions_skipped": 0,
+    "pairs": 1792,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.4978181079818862,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 8,
+    "seconds": 0.004329273011535406,
+    "status": "converged",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.15135061525394608,
+      "mu": [
+        0.01544943866173068,
+        0.0
+      ]
+    },
+    "details": {
+      "tolerance": 1e-06,
+      "vector_lipschitz": 0.18910245748510232,
+      "weights": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "solver": "Bisection",
+    "training_size": 100,
+    "questions_used": 100,
+    "questions_skipped": 0,
+    "pairs": 1792,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.4978181079818862,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 0,
+    "seconds": 0.00027218402829021215,
+    "status": "left_endpoint",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.15135061525394608,
+      "mu": [
+        0.01544943866173068,
+        0.0
+      ]
+    },
+    "details": {}
+  },
+  {
+    "solver": "Training grid",
+    "training_size": 100,
+    "questions_used": 100,
+    "questions_skipped": 0,
+    "pairs": 1792,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.4978181079818862,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 101,
+    "seconds": 0.010352668003179133,
+    "status": "enumerated",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.15135061525394608,
+      "mu": [
+        0.01544943866173068,
+        0.0
+      ]
+    },
+    "details": {}
+  },
+  {
+    "solver": "CVXPY",
+    "training_size": 100,
+    "questions_used": 100,
+    "questions_skipped": 0,
+    "pairs": 1792,
+    "lambda": 0.0001,
+    "alpha": 0.0,
+    "dense_weight": 1.0,
+    "objective": 0.4978181079818862,
+    "objective_gap": 0.0,
+    "alpha_abs_error": 0.0,
+    "steps": 20,
+    "seconds": 0.1934096539625898,
+    "status": "optimal",
+    "kkt_residual": 0.0,
+    "feasibility_error": 0.0,
+    "residuals": {
+      "equality": 0.0,
+      "nonnegativity": 0.0,
+      "dual_feasibility": 0.0,
+      "stationarity": 0.0,
+      "complementarity": 0.0,
+      "nu": 0.15135061525394608,
+      "mu": [
+        0.01544943866173068,
+        0.0
+      ]
+    },
+    "details": {
+      "solver": "CLARABEL",
+      "tolerance": 1e-10,
+      "raw_weights": [
+        -2.8412496554876256e-11,
+        0.9999999999979116
+      ],
+      "solver_objective": 0.49781810798606363,
+      "raw_kkt": {
+        "equality": 3.0500935110922e-11,
+        "nonnegativity": 2.8412496554876256e-11,
+        "dual_feasibility": 0.0,
+        "stationarity": 9.134570010116416e-11,
+        "complementarity": 4.389571237805406e-13,
+        "nu": 0.1513506152013249,
+        "mu": [
+          0.015449438697959303,
+          1.9122429636886378e-14
+        ]
+      },
+      "solve_seconds": 0.155476811
+    }
+  }
+]

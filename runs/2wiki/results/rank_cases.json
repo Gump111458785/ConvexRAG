@@ -1,0 +1,654 @@
+[
+  {
+    "pgd_all_evidence_change": -1,
+    "id": "6ede801c08da11ebbd9cac1f6bf848b6",
+    "query": "Which film has the director who is older than the other, Blue Blood And Red or The Longshot? ",
+    "type": "bridge_comparison",
+    "rankings": {
+      "BM25-only": {
+        "gold_ranks": [
+          1,
+          3,
+          4,
+          9
+        ],
+        "top6_ids": [
+          "3",
+          "5",
+          "1",
+          "0",
+          "9",
+          "8"
+        ]
+      },
+      "Dense-only": {
+        "gold_ranks": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "top6_ids": [
+          "0",
+          "3",
+          "5",
+          "7",
+          "9",
+          "6"
+        ]
+      },
+      "Equal fusion": {
+        "gold_ranks": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "top6_ids": [
+          "3",
+          "0",
+          "5",
+          "9",
+          "7",
+          "1"
+        ]
+      },
+      "Validation grid": {
+        "gold_ranks": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "top6_ids": [
+          "0",
+          "3",
+          "5",
+          "7",
+          "9",
+          "6"
+        ]
+      },
+      "Convex-PGD": {
+        "gold_ranks": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "top6_ids": [
+          "0",
+          "3",
+          "5",
+          "7",
+          "9",
+          "6"
+        ]
+      }
+    },
+    "gold_passages": [
+      {
+        "id": "0",
+        "title": "The Longshot",
+        "text": "The Longshot is a 1986 American comedy film directed by Paul Bartel and starring Tim Conway. The movie involved four friends who enjoy betting on horses at the race track. Someone tells them that he's got something to give his horse to make it run faster, and they can win a lot of money if they bet. Dooley( Tim Conway) tries to romance Nicki Dixon( Stella Stevens) to get the money, but he finds out she's a lunatic who tries to kill him when he reminds her of her ex. Later, they borrow an envelope of money from the mob, who expect them to pay back within a week. They find out that the man who gave them the tip was a fraud, but Dooley remembered someone saying that the horse would run fast if a shirt was waved. He ran out to the track, and the horse won the race."
+      },
+      {
+        "id": "3",
+        "title": "Blue Blood and Red",
+        "text": "Blue Blood and Red is a 1916 American silent western comedy film directed by Raoul Walsh and starring George Walsh, Martin Kinney and Doris Pawn. After being kicked out of Harvard and thrown out by his millionaire father, a young wastrel heads west in the company of his butler."
+      },
+      {
+        "id": "7",
+        "title": "Raoul Walsh",
+        "text": "Raoul A. Walsh( March 11, 1887 December 31, 1980) was an American film director, actor, founding member of the Academy of Motion Picture Arts and Sciences( AMPAS) and the brother of the silent screen actor George Walsh. He was known for portraying John Wilkes Booth in the silent classic\" The Birth of a Nation\"( 1915) and for directing such films as\" The Big Trail\"( 1930), starring John Wayne,\" High Sierra\"( 1941), starring Ida Lupino and Humphrey Bogart; and\" White Heat\"( 1949), starring James Cagney and Edmond O'Brien. He directed his last film in 1964."
+      },
+      {
+        "id": "1",
+        "title": "Paul Bartel",
+        "text": "Paul Bartel( August 6, 1938 – May 13, 2000) was an American actor, writer and director. Bartel was perhaps most known for his 1982 hit black comedy\" Eating Raoul\", which he wrote, starred in and directed. Bartel appeared in over 90 movies and TV episodes, including such titles as\" Eat My Dust\"( 1976),\" Hollywood Boulevard\"( 1976),\" Rock' n' Roll High School\"( 1979),\" Get Crazy\"( 1983) and\" Amazon Women on the Moon\"( 1987). He frequently co-starred with friend and former Warhol girl Mary Woronov; the pair appeared in 17 films together, often as husband and wife. Bartel also directed 11 low- budget films, many of which he also acted in or wrote. He started in 1968 with the short\" The Secret Cinema\", a paranoid delusional fantasy of self- referential cinema. He graduated to features in 1972 with the horror- comedy\" Private Parts\". He would go on to direct such cult films as\" Death Race 2000\"( 1975),\" Eating Raoul\"( 1982),\" Lust in the Dust\"( 1985) and\" Scenes from the Class Struggle in Beverly Hills\"( 1989)."
+      }
+    ],
+    "candidate_titles": {
+      "4": "Scotty Fox",
+      "6": "Elliot Silverstein",
+      "5": "Blue Blood (2014 film)",
+      "2": "Dan Milne",
+      "0": "The Longshot",
+      "9": "Ben Palmer",
+      "3": "Blue Blood and Red",
+      "7": "Raoul Walsh",
+      "1": "Paul Bartel",
+      "8": "Logan Sandler"
+    }
+  },
+  {
+    "pgd_all_evidence_change": -1,
+    "id": "9e0009f60baf11ebab90acde48001122",
+    "query": "Who is the maternal grandmother of Mithridates Ii Of Commagene?",
+    "type": "inference",
+    "rankings": {
+      "BM25-only": {
+        "gold_ranks": [
+          3,
+          4
+        ],
+        "top6_ids": [
+          "0",
+          "6",
+          "5",
+          "9",
+          "2",
+          "1"
+        ]
+      },
+      "Dense-only": {
+        "gold_ranks": [
+          1,
+          7
+        ],
+        "top6_ids": [
+          "5",
+          "6",
+          "2",
+          "7",
+          "0",
+          "4"
+        ]
+      },
+      "Equal fusion": {
+        "gold_ranks": [
+          3,
+          6
+        ],
+        "top6_ids": [
+          "6",
+          "0",
+          "5",
+          "2",
+          "7",
+          "9"
+        ]
+      },
+      "Validation grid": {
+        "gold_ranks": [
+          1,
+          6
+        ],
+        "top6_ids": [
+          "5",
+          "6",
+          "2",
+          "7",
+          "0",
+          "9"
+        ]
+      },
+      "Convex-PGD": {
+        "gold_ranks": [
+          1,
+          7
+        ],
+        "top6_ids": [
+          "5",
+          "6",
+          "2",
+          "7",
+          "0",
+          "4"
+        ]
+      }
+    },
+    "gold_passages": [
+      {
+        "id": "9",
+        "title": "Isias",
+        "text": "Isias, surnamed Philostorgos or Philostorgus (Greek: η Ισιάς Φιλόστοργος, meaning \"Isias the loving one\") was a Princess of Cappadocia who lived in the 1st century BC. Through her marriage to King Antiochus I Theos of Commagene, she became the Queen of Commagene. Very little is known on her. She was half Persian and half Greek. Isias was the daughter of King Ariobarzanes I of Cappadocia and his wife Queen Athenais Philostorgos I, while her brother was King Ariobarzanes II of Cappadocia. Isias and Antiochus I had five children who were: She appeared to have died of unknown causes sometime between the late 30s or early 20s BC. Isias was buried along with her daughter and her granddaughter on a burial site called the Karakuş Tumulus. Isias’ name also appears in another honorific inscription dedicated by Mithridates II at the tomb of her other daughter Laodice:\nAfter the Kingdom of Commagene was annexed in 72 by the Roman Emperor Vespasian, the vault of the tomb has been looted."
+      },
+      {
+        "id": "5",
+        "title": "Mithridates II of Commagene",
+        "text": "Mithridates II Antiochus Epiphanes Philorhomaeus Philhellen Monocrites (died 20 BC), also known as Mithridates II of Commagene, was a man of Armenian and Greek descent who lived in the 1st century BC. He was a prince of Commagene and one of the sons of King Antiochus I Theos of Commagene and Queen Isias Philostorgos of Commagene. When his father died in 38 BC, he succeeded his father and reigned until his death. According to Plutarch, he was an ally of the Roman triumvir Mark Antony. In 31 BC, Mithridates personally led his forces to Actium in Greece in support of Antony in the war against Caesar Octavian, the future Roman emperor Augustus. After the defeat of Antony, however, Mithridates became a loyal ally to Augustus. Nevertheless, Augustus forced Mithridates to hand over a village in Commagene called Zeugma, which was a major crossing point of the Euphrates River, to the Roman province of Syria. To show his support for Augustus, Mithridates dropped the title \"Philhellenfriend of the Greeks\") from his Aulic titulature and adopted the title \"Philorhomaeusfriend of the Romans\") instead. Both titles were derived from the Commagenean royal cult that Mithridates' father had founded, and in which Mithridates played an important role. His other title \"Monocrites\" is an otherwise unattested title and was most likely a judicial function within the royal administration and a sign of his high social standing. Mithridates had a brother, Antiochus II of Commagene, who was also a prince of the kingdom. In 29 BC, Antiochus was summoned to Rome and executed by Roman emperor Augustus, because Antiochus had caused the assassination of an ambassador whom Mithridates had sent to Rome. According to an inscription found in the Turkish village of Sofraz on a funerary altar of a prominent and wealthy local family, dating to around the mid-1st century, the wife of Mithridates was a Greek woman called Laodice. The altar inscribes the names of seven generations of family members, including the names of Mithridates, of his father and of his wife. When Mithridates died in 20 BC, his son by Laodice, Mithridates III of Commagene, succeeded him."
+      }
+    ],
+    "candidate_titles": {
+      "1": "Gülbahar Hatun (wife of Mehmed II)",
+      "6": "Laodice (wife of Mithridates II of Commagene)",
+      "9": "Isias",
+      "4": "Antiochis of Commagene",
+      "8": "Hubba bint Hulail",
+      "2": "Antiochus II of Commagene",
+      "7": "Iotapa (spouse of Sampsiceramus II)",
+      "0": "Aka I of Commagene",
+      "3": "Gotarzes I",
+      "5": "Mithridates II of Commagene"
+    }
+  },
+  {
+    "pgd_all_evidence_change": -1,
+    "id": "82e429da0bb011ebab90acde48001122",
+    "query": "Who is Nicholas, Count Of Holstein-Rendsburg's paternal grandfather?",
+    "type": "inference",
+    "rankings": {
+      "BM25-only": {
+        "gold_ranks": [
+          1,
+          2
+        ],
+        "top6_ids": [
+          "8",
+          "2",
+          "3",
+          "1",
+          "7",
+          "0"
+        ]
+      },
+      "Dense-only": {
+        "gold_ranks": [
+          3,
+          7
+        ],
+        "top6_ids": [
+          "3",
+          "1",
+          "8",
+          "9",
+          "0",
+          "6"
+        ]
+      },
+      "Equal fusion": {
+        "gold_ranks": [
+          1,
+          4
+        ],
+        "top6_ids": [
+          "8",
+          "3",
+          "1",
+          "2",
+          "9",
+          "0"
+        ]
+      },
+      "Validation grid": {
+        "gold_ranks": [
+          2,
+          6
+        ],
+        "top6_ids": [
+          "3",
+          "8",
+          "1",
+          "9",
+          "0",
+          "2"
+        ]
+      },
+      "Convex-PGD": {
+        "gold_ranks": [
+          3,
+          7
+        ],
+        "top6_ids": [
+          "3",
+          "1",
+          "8",
+          "9",
+          "0",
+          "6"
+        ]
+      }
+    },
+    "gold_passages": [
+      {
+        "id": "8",
+        "title": "Nicholas, Count of Holstein-Rendsburg",
+        "text": "Nicholas, Count of Schauenburg and Holstein-Rendsburg (also known as \" Claus of Holstein\"; 1321 – 8 May 1397 in Itzehoe) was a titular Count of Schauenburg. Together first with his brother and then with his nephews, Nicholas was the co-ruling Count of Holstein-Rendsburg from 1340 until his death. In 1390 Nicholas and his nephews inherited Holstein-Kiel, which itself included former Holstein-Plön through reversion in 1350. So except of Holstein-Pinneberg Nicholas and his nephews had united all of Holstein. He was also co-ruler of Schleswig from 1375 to 1386. He was thus a leading member of the House of Schauenburg and an influential figure in the area north of the Elbe. He was the second son of Count Gerhard III of Holstein-Rendsburg and his wife, Sophia of Werle. He ruled Schleswig jointly with his elder brother Henry II from 1375 to 1384, thereafter alone. In 1386, he abdicated as Duke of Schleswig in favour of Henry II's son Gerhard VI of Holstein-Rendsburg, who was confirmed as Gerhard II as Duke of Schleswig by King Olaf II of Denmark. In 1354, he married Elisabeth, the daughter of Duke William II of Brunswick and Lüneburg, Prince of Lunenburg. She was the widow of Otto of Saxe-Wittenberg, a son of Rudolph I. They had one daughter:\nIn 1362, Nicholas engaged his daughter to Prince Haakon, who later became King Haakon VI of Norway. However, the engagement was broken off for political reasons in 1363 and Haakon married Queen Margaret I of Denmark instead. Nicholas died in 1397 and was buried in Itzehoe. His nephew Gerhard VI acted as guardian for his underage daughter Elisabeth. After Nicholas' death his co-ruling nephews Albert II and the elder Gerhard VI partitioned Holstein-Segeberg as a secundogeniture for Albert from Holstein-Rendsburg. Gerhard VI then continued ruling Holstein-Rendsburg as the sole count."
+      },
+      {
+        "id": "2",
+        "title": "Gerhard III, Count of Holstein-Rendsburg",
+        "text": "Gerhard III of Holstein-Rendsburg (– 1 April 1340), sometimes called Gerhard the Great, and in Denmark also known as \"Count Gert\" or \"den kullede grevethe bald count\"), was a German prince from the Schauenburg family who ruled Holstein-Rendsburg and a large part of Denmark during the interregnum of 1332–40. His father was Henry I, Count of Holstein-Rendsburg (c. 1258 – 5 August 1304). Gerhard inherited his part of the county of Holstein as a boy. While he was a young man he enlarged his inheritance by manoeuvring out his relatives and by his conquest of other parts of Holstein. These actions made him a powerful local prince. In these years he also was employed as a paid \"condottiere\" for neighbouring kings including King Eric VI of Denmark. He often partnered with his Holstein cousin Count John III, Count of Holstein-Plön. In 1325 Gerhard began his career in the North by taking over the guardianship for his minor nephew Duke Valdemar of Schleswig. This position made him a possible ally of the dissatisfied Danish magnates and 1326 he dethroned King Christopher II together with the Danish rebels. From then until his death he had a major influence on Danish politics. He placed his nephew, Valdemar, on the Danish throne, was made the regent of Denmark and at the same time he secured the separation of Schleswig from Denmark by the so-called Constitutio Valdemariana which formed the basis for the long-standing German influence on South Jutland. His inability to bring peace and order led to rebellions and a conflict with Count Johan. As a result, in 1329 Gerhard replaced Valdemar with Christopher II as the puppet king. After the death of Christopher in 1332, Gerhard effectively took over as ruler of Denmark. From 1332 to 1340 Count Gerhard was the real ruler of what had been Denmark being the lord of both Jutland and Funen, leaving the rest of the country to Johan. However his position was insecure because he had numerous creditors who had financed his armies and therefore were able to influence him. The result was a growing opposition against the foreign rule within the Danish gentry that had earlier supported him. Peasant rebellions and lawlessness at sea led to increasing chaos and Gerhard was put under pressure from the neighbouring German states which now supported Christopher's son Valdemar (afterwards to be king Valdemar IV). Gerhard seems to have prepared to compromise in return for his outstanding debts being dealt with but before a solution was the reached in the spring of 1340 he started a new campaign against rebels in North Jutland. During the campaign he was slain in the town of Randers by the Danish squire Niels Ebbesen who had entered his bedroom together with some of his men. His death meant the end of Holstein rule in Denmark. Gerhard's two sons gave up their right to Gerhard's titles in Denmark and Valdemar IV was subsequently placed on the Danish throne. Because of his influential role in Danish politics Gerhard has been the subject of controversy as to his legacy. In Denmark he is traditionally regarded as a scoundrel and a “German tyrant” and his murder has been viewed as one of the highlights of Danish history, having inspired Danish poets and authors as late as during the German occupation of Denmark 1940–1945. In the Ditmarshes (Dithmarschen) in which he ravaged he also seems to be unfavourable viewed. In Holstein however he has been regarded as a national hero. From contemporary sources he appears to have been energetic and brutal warrior, yet deeply religious."
+      }
+    ],
+    "candidate_titles": {
+      "8": "Nicholas, Count of Holstein-Rendsburg",
+      "5": "Adolph V, Count of Holstein-Segeberg",
+      "4": "Gerhard I, Count of Holstein-Itzehoe",
+      "3": "Henry II, Count of Holstein-Rendsburg",
+      "6": "Gerhard VII, Count of Holstein-Rendsburg",
+      "7": "Albert IV, Duke of Mecklenburg",
+      "9": "Henry IV, Count of Holstein-Rendsburg",
+      "1": "Albert II, Count of Holstein-Rendsburg",
+      "0": "Henry I, Count of Holstein-Rendsburg",
+      "2": "Gerhard III, Count of Holstein-Rendsburg"
+    }
+  },
+  {
+    "pgd_all_evidence_change": 1,
+    "id": "a5f0b646088b11ebbd6fac1f6bf848b6",
+    "query": "Which film has the director died earlier, Youngblood Hawke (Film) or Crook'S Tour?",
+    "type": "bridge_comparison",
+    "rankings": {
+      "BM25-only": {
+        "gold_ranks": [
+          1,
+          2,
+          8,
+          10
+        ],
+        "top6_ids": [
+          "3",
+          "2",
+          "8",
+          "9",
+          "6",
+          "5"
+        ]
+      },
+      "Dense-only": {
+        "gold_ranks": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "top6_ids": [
+          "2",
+          "3",
+          "9",
+          "4",
+          "6",
+          "7"
+        ]
+      },
+      "Equal fusion": {
+        "gold_ranks": [
+          1,
+          2,
+          6,
+          8
+        ],
+        "top6_ids": [
+          "3",
+          "2",
+          "9",
+          "6",
+          "8",
+          "7"
+        ]
+      },
+      "Validation grid": {
+        "gold_ranks": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "top6_ids": [
+          "2",
+          "3",
+          "9",
+          "4",
+          "6",
+          "7"
+        ]
+      },
+      "Convex-PGD": {
+        "gold_ranks": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "top6_ids": [
+          "2",
+          "3",
+          "9",
+          "4",
+          "6",
+          "7"
+        ]
+      }
+    },
+    "gold_passages": [
+      {
+        "id": "2",
+        "title": "Crook's Tour",
+        "text": "Crook's Tour is a 1941 British film directed by John Baxter featuring Charters and Caldicott. It is adapted from a BBC radio serial of the same name."
+      },
+      {
+        "id": "4",
+        "title": "Delmer Daves",
+        "text": "Delmer Lawrence Daves( July 24, 1904 – August 17, 1977) was an American screenwriter, director and producer. He would be known for his dramas and for the Western adventures that saw heroes battle Indians, nature, and outlaws, the two most acclaimed of these being\" Broken Arrow\" and. In addition, Daves would work with some of the most famous actors of the time; a few would make several movies with him, including Gary Cooper, Glenn Ford, Richard Egan, Alan Ladd, Troy Donahue, Ernest Borgnine, and Rossano Brazzi. He also launched soon- to- be- famous stars like Anne Bancroft, Olivia Hussey, George C. Scott, Sandra Dee, and Charles Bronson."
+      },
+      {
+        "id": "3",
+        "title": "Youngblood Hawke (film)",
+        "text": "Youngblood Hawke is a 1964 drama film directed by Delmer Daves and starring James Franciscus, Suzanne Pleshette, and Geneviève Page. Herman Wouk's novel was loosely based on the life of Thomas Wolfe."
+      },
+      {
+        "id": "7",
+        "title": "John Baxter (director)",
+        "text": "John Philip Baxter( 31 December 1896 – 21 January 1975) was a prolific British filmmaker active from the 1930s to the late 1950s. During that time he produced, wrote, or directed dozens of films. He directed Deborah Kerr in her first leading role in\" Love on the Dole\"( 1941), and was the producer- director for the musical- comedy films of Flanagan and Allen during World War II."
+      }
+    ],
+    "candidate_titles": {
+      "2": "Crook's Tour",
+      "5": "Ravina (actress)",
+      "1": "Thulasi (1987 film)",
+      "6": "Querelle",
+      "9": "It's Not Cricket (1949 film)",
+      "4": "Delmer Daves",
+      "0": "Le Masque de la Méduse",
+      "3": "Youngblood Hawke (film)",
+      "7": "John Baxter (director)",
+      "8": "Mohsen Eslamzadeh"
+    }
+  },
+  {
+    "pgd_all_evidence_change": 1,
+    "id": "146c16520bdd11eba7f7acde48001122",
+    "query": "Where did the director of film Barracuda (1978 Film) study?",
+    "type": "compositional",
+    "rankings": {
+      "BM25-only": {
+        "gold_ranks": [
+          1,
+          7
+        ],
+        "top6_ids": [
+          "5",
+          "8",
+          "1",
+          "3",
+          "9",
+          "2"
+        ]
+      },
+      "Dense-only": {
+        "gold_ranks": [
+          1,
+          5
+        ],
+        "top6_ids": [
+          "5",
+          "3",
+          "2",
+          "6",
+          "7",
+          "4"
+        ]
+      },
+      "Equal fusion": {
+        "gold_ranks": [
+          1,
+          7
+        ],
+        "top6_ids": [
+          "5",
+          "8",
+          "1",
+          "3",
+          "2",
+          "6"
+        ]
+      },
+      "Validation grid": {
+        "gold_ranks": [
+          1,
+          7
+        ],
+        "top6_ids": [
+          "5",
+          "3",
+          "2",
+          "1",
+          "6",
+          "8"
+        ]
+      },
+      "Convex-PGD": {
+        "gold_ranks": [
+          1,
+          5
+        ],
+        "top6_ids": [
+          "5",
+          "3",
+          "2",
+          "6",
+          "7",
+          "4"
+        ]
+      }
+    },
+    "gold_passages": [
+      {
+        "id": "5",
+        "title": "Barracuda (1978 film)",
+        "text": "Barracuda is a 1977 American horror/thriller film about a small Florida coastal town that is menaced by chemically induced and highly aggressive barracuda fish. The cast included Wayne Crawford, Jason Evers, Roberta Leighton, Cliff Emmich, William Kerwin and Bert Freed. It was directed by Harry Kerwin, with the underwater sequences handled by Wayne Crawford."
+      },
+      {
+        "id": "7",
+        "title": "Wayne Crawford",
+        "text": "Wayne David Crawford (1947 – April 30, 2016) was an American film and television actor, and film producer, screenwriter, and director. Crawford appeared in nearly thirty films, produced fifteen, wrote nine, and directed seven.\nCrawford received his Bachelor of Arts degree from Florida Atlantic University and served at the University of North Carolina School of the Arts teaching directing for their School of Filmmaking. He portrayed the title character in the film \"Jake Speed\", which he also co-wrote and co-produced. \" Variety Movie Guide\" said his portrayal was \"well played,\" and that he delivered his lines \"as an old-fashioned paperback hero would - in clichés.\" He directed and starred in \"Crime Lords\", which was called \"predictable\" by \"DVD & video guide 2005\" while the Variety TV Review called it unpretentious and entertaining. He co-wrote and co-produced the film \"Valley Girl\" with Andrew Lane. He fought against the studio to ensure that Martha Coolidge was maintained as the director."
+      }
+    ],
+    "candidate_titles": {
+      "2": "Olav Aaraas",
+      "5": "Barracuda (1978 film)",
+      "9": "Brian Kennedy (gallery director)",
+      "0": "Jason Moore (director)",
+      "3": "Dana Blankstein",
+      "7": "Wayne Crawford",
+      "1": "The Seventh Company Outdoors",
+      "8": "Now Where Did the 7th Company Get to?",
+      "4": "Ian Barry (director)",
+      "6": "Peter Levin"
+    }
+  },
+  {
+    "pgd_all_evidence_change": 1,
+    "id": "623ea4080bb011ebab90acde48001122",
+    "query": "Who is Prince Christian-Sigismund Of Prussia's maternal grandmother?",
+    "type": "inference",
+    "rankings": {
+      "BM25-only": {
+        "gold_ranks": [
+          1,
+          8
+        ],
+        "top6_ids": [
+          "5",
+          "6",
+          "2",
+          "8",
+          "0",
+          "4"
+        ]
+      },
+      "Dense-only": {
+        "gold_ranks": [
+          1,
+          6
+        ],
+        "top6_ids": [
+          "5",
+          "8",
+          "6",
+          "2",
+          "4",
+          "9"
+        ]
+      },
+      "Equal fusion": {
+        "gold_ranks": [
+          1,
+          7
+        ],
+        "top6_ids": [
+          "5",
+          "6",
+          "8",
+          "2",
+          "4",
+          "0"
+        ]
+      },
+      "Validation grid": {
+        "gold_ranks": [
+          1,
+          6
+        ],
+        "top6_ids": [
+          "5",
+          "6",
+          "8",
+          "2",
+          "4",
+          "9"
+        ]
+      },
+      "Convex-PGD": {
+        "gold_ranks": [
+          1,
+          6
+        ],
+        "top6_ids": [
+          "5",
+          "8",
+          "6",
+          "2",
+          "4",
+          "9"
+        ]
+      }
+    },
+    "gold_passages": [
+      {
+        "id": "9",
+        "title": "Grand Duchess Kira Kirillovna of Russia",
+        "text": "Grand Duchess Kira Kirillovna of Russia (9 May 1909 – 8 September 1967) was the second daughter of Grand Duke Kirill Vladimirovich of Russia and Princess Victoria Melita of Saxe-Coburg and Gotha. She married the head of the German Imperial House, Prince Louis Ferdinand of Prussia."
+      },
+      {
+        "id": "5",
+        "title": "Prince Christian-Sigismund of Prussia",
+        "text": "Prince Christian-Sigismund of Prussia (born March 14, 1946) is one of the three paternal uncles of Georg Friedrich, Prince of Prussia, head of the House of Hohenzollern since 1994, which reigned over Germany until 1918. He is the youngest of four sons born to Louis Ferdinand, Prince of Prussia (1907-1994) and Grand Duchess Kira Kirillovna of Russia (1909-1967). He was the heir presumptive to the headship of the deposed House of Hohenzollern from the death of his father to 20 January 2013, when Georg Friedrich fathered twin sons, relegating Christian-Sigismund to a more remote place in the Line of succession to the former German throne."
+      }
+    ],
+    "candidate_titles": {
+      "2": "Princess Elisabeth of Prussia",
+      "9": "Grand Duchess Kira Kirillovna of Russia",
+      "7": "Hannah Arnold",
+      "0": "Tjuyu",
+      "1": "Hubba bint Hulail",
+      "8": "Princess Barbara of Prussia",
+      "5": "Prince Christian-Sigismund of Prussia",
+      "3": "Mona Hopton Bell",
+      "4": "Princess Charlotte of Prussia (1831–1855)",
+      "6": "Prince Friedrich Sigismund of Prussia (1891–1927)"
+    }
+  }
+]

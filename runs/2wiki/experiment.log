@@ -1,0 +1,26 @@
+bash: /root/miniconda3/lib/libtinfo.so.6: no version information available (required by bash)
+Loaded BAAI/bge-base-en-v1.5 on cpu in 1.51s
+100/100 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06940490496344864, "dense_seconds": 29.442709792987444, "peak_rss_mib": 1516.90234375, "peak_cuda_allocated_mib": null}
+Wrote runs/2wiki/pilot_scores.npz
+100/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06940490496344864, "dense_seconds": 29.442709792987444, "peak_rss_mib": 1516.90234375, "peak_cuda_allocated_mib": null}
+Loaded BAAI/bge-base-en-v1.5 on cpu in 0.97s
+200/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06651742302346975, "dense_seconds": 28.120395398000255, "peak_rss_mib": 1514.79296875, "peak_cuda_allocated_mib": null}
+300/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06506842200178653, "dense_seconds": 24.43768428498879, "peak_rss_mib": 1705.234375, "peak_cuda_allocated_mib": null}
+400/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06709548190701753, "dense_seconds": 24.70832461200189, "peak_rss_mib": 1789.80859375, "peak_cuda_allocated_mib": null}
+500/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06244978902395815, "dense_seconds": 26.06942542991601, "peak_rss_mib": 1874.6953125, "peak_cuda_allocated_mib": null}
+600/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06825552810914814, "dense_seconds": 27.1186754059745, "peak_rss_mib": 1874.6953125, "peak_cuda_allocated_mib": null}
+700/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06423601496499032, "dense_seconds": 24.3828212430235, "peak_rss_mib": 1944.65234375, "peak_cuda_allocated_mib": null}
+800/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06480128306429833, "dense_seconds": 26.42559547093697, "peak_rss_mib": 1945.09375, "peak_cuda_allocated_mib": null}
+900/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06477016501594335, "dense_seconds": 24.620255101006478, "peak_rss_mib": 2006.72265625, "peak_cuda_allocated_mib": null}
+1000/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06682935904245824, "dense_seconds": 25.811246849945746, "peak_rss_mib": 2044.3671875, "peak_cuda_allocated_mib": null}
+1100/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06765575893223286, "dense_seconds": 25.63789999310393, "peak_rss_mib": 2054.93359375, "peak_cuda_allocated_mib": null}
+1200/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06580641004256904, "dense_seconds": 26.703073389013298, "peak_rss_mib": 2055.25390625, "peak_cuda_allocated_mib": null}
+1300/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06908961699809879, "dense_seconds": 29.41577518300619, "peak_rss_mib": 2072.32421875, "peak_cuda_allocated_mib": null}
+1400/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.07040547300130129, "dense_seconds": 30.84944236697629, "peak_rss_mib": 2150.1328125, "peak_cuda_allocated_mib": null}
+1500/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.06897687702439725, "dense_seconds": 32.26343067002017, "peak_rss_mib": 2151.1015625, "peak_cuda_allocated_mib": null}
+1600/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.07182063802611083, "dense_seconds": 30.589797177002765, "peak_rss_mib": 2151.2421875, "peak_cuda_allocated_mib": null}
+1700/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.0684630690375343, "dense_seconds": 30.129210717976093, "peak_rss_mib": 2151.7109375, "peak_cuda_allocated_mib": null}
+1800/1800 questions: {"questions": 100, "passages": 1000, "bm25_seconds": 0.0680085129570216, "dense_seconds": 30.187522485968657, "peak_rss_mib": 2151.7265625, "peak_cuda_allocated_mib": null}
+Wrote runs/2wiki/scores.npz
+Evaluated 500 holdout questions. Results in runs/2wiki/results
+Python 3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]

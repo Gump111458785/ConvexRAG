@@ -1,0 +1,29 @@
+{
+  "locked_lambda": 0.1,
+  "locked_alpha": 0.20430419275862732,
+  "critical_lambda_full": 0.03770707859444213,
+  "cvxpy_verification_locked_100": {
+    "lambda": 0.1,
+    "bisection_alpha": 0.2597011382022174,
+    "bisection_objective": 0.6422237439239363,
+    "cvxpy_alpha": 0.259701138228873,
+    "cvxpy_objective": 0.6422237439239776,
+    "alpha_abs_diff": 2.665556664283031e-11,
+    "objective_abs_diff": 4.1300296516055823e-14,
+    "cvxpy_status": "optimal",
+    "cvxpy_iters": 28,
+    "cvxpy_seconds": 1.557988160988316
+  },
+  "cvxpy_verification_interior_100": {
+    "lambda": 0.1,
+    "bisection_alpha": 0.2597011382022174,
+    "bisection_objective": 0.6422237439239363,
+    "cvxpy_alpha": 0.259701138228873,
+    "cvxpy_objective": 0.6422237439239776,
+    "alpha_abs_diff": 2.665556664283031e-11,
+    "objective_abs_diff": 4.1300296516055823e-14,
+    "cvxpy_status": "optimal",
+    "cvxpy_iters": 28,
+    "cvxpy_seconds": 1.5412494599586353
+  }
+}

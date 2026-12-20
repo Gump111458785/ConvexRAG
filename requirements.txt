@@ -1,0 +1,16 @@
+# Main pipeline validated with Python 3.10. The CPU or CUDA PyTorch wheel may be
+# selected from the official PyTorch index before installing this file.
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.8
+pyarrow==19.0.1; python_version == "3.10"
+pyarrow==26.0.1; python_version >= "3.11"
+torch==2.7.1
+transformers==4.43.3
+safetensors==0.7.0
+tokenizers==0.19.1
+huggingface-hub==0.36.2
+cvxpy==1.6.5
+clarabel==0.10.0
+osqp==1.0.4
+scs==3.2.7.post2

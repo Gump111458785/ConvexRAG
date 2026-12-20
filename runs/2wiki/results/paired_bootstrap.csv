@@ -1,0 +1,99 @@
+baseline,method,metric,n,draws,delta_pp,ci95_low_pp,ci95_high_pp
+Equal fusion,BM25-only,AllEvidence@6,500,2000,-9.4,-12.8,-6.2
+Equal fusion,BM25-only,Recall@6,500,2000,-5.05,-6.65,-3.45
+Equal fusion,BM25-only,Recall@1,500,2000,-3.8,-5.05,-2.7
+Equal fusion,BM25-only,Recall@3,500,2000,-7.1,-8.95,-5.35
+Equal fusion,BM25-only,MRR,500,2000,-5.049999999999999,-6.533333333333334,-3.683333333333334
+Equal fusion,BM25-only,nDCG@6,500,2000,-6.934662120241137,-8.085277653182947,-5.795567867779271
+Equal fusion,BM25-only,HOP2_RECALL@6,396,2000,-9.090909090909092,-12.626262626262626,-5.303030303030303
+Equal fusion,Dense-only,AllEvidence@6,500,2000,3.8,0.4,7.2
+Equal fusion,Dense-only,Recall@6,500,2000,1.7,0.2,3.2012499999999933
+Equal fusion,Dense-only,Recall@1,500,2000,-0.3,-1.2,0.5
+Equal fusion,Dense-only,Recall@3,500,2000,1.35,-0.25,3.0
+Equal fusion,Dense-only,MRR,500,2000,-0.38333333333333336,-1.3837500000000003,0.5666666666666667
+Equal fusion,Dense-only,nDCG@6,500,2000,1.2910993364465333,0.2637397181005588,2.2498033772480084
+Equal fusion,Dense-only,HOP2_RECALL@6,396,2000,1.5151515151515151,-2.0202020202020203,5.303030303030303
+Equal fusion,RRF,AllEvidence@6,500,2000,-1.6,-3.6,0.4
+Equal fusion,RRF,Recall@6,500,2000,-0.6,-1.5,0.35
+Equal fusion,RRF,Recall@1,500,2000,-0.55,-1.4,0.2
+Equal fusion,RRF,Recall@3,500,2000,-0.8,-2.0,0.4
+Equal fusion,RRF,MRR,500,2000,-0.5,-1.3666666666666665,0.3
+Equal fusion,RRF,nDCG@6,500,2000,-0.7670268867742349,-1.4079038168162388,-0.14497157962530366
+Equal fusion,RRF,HOP2_RECALL@6,396,2000,-0.7575757575757576,-3.0303030303030303,1.2626262626262625
+Equal fusion,Validation grid,AllEvidence@6,500,2000,3.4,0.4,6.2
+Equal fusion,Validation grid,Recall@6,500,2000,1.45,0.15,2.8
+Equal fusion,Validation grid,Recall@1,500,2000,0.3,-0.45,1.0
+Equal fusion,Validation grid,Recall@3,500,2000,1.5,0.05,2.9
+Equal fusion,Validation grid,MRR,500,2000,0.3733333333333333,-0.46,1.1666666666666667
+Equal fusion,Validation grid,nDCG@6,500,2000,1.4703057498978709,0.6431169628084261,2.3030717544503734
+Equal fusion,Validation grid,HOP2_RECALL@6,396,2000,1.5151515151515151,-1.5151515151515151,4.797979797979798
+Equal fusion,Convex-PGD,AllEvidence@6,500,2000,3.8,0.4,7.2
+Equal fusion,Convex-PGD,Recall@6,500,2000,1.7,0.2,3.2012499999999933
+Equal fusion,Convex-PGD,Recall@1,500,2000,-0.3,-1.2,0.5
+Equal fusion,Convex-PGD,Recall@3,500,2000,1.35,-0.25,3.0
+Equal fusion,Convex-PGD,MRR,500,2000,-0.38333333333333336,-1.3837500000000003,0.5666666666666667
+Equal fusion,Convex-PGD,nDCG@6,500,2000,1.2910993364465333,0.2637397181005588,2.2498033772480084
+Equal fusion,Convex-PGD,HOP2_RECALL@6,396,2000,1.5151515151515151,-2.0202020202020203,5.303030303030303
+Equal fusion,Convex-bisection,AllEvidence@6,500,2000,3.8,0.4,7.2
+Equal fusion,Convex-bisection,Recall@6,500,2000,1.7,0.2,3.2012499999999933
+Equal fusion,Convex-bisection,Recall@1,500,2000,-0.3,-1.2,0.5
+Equal fusion,Convex-bisection,Recall@3,500,2000,1.35,-0.25,3.0
+Equal fusion,Convex-bisection,MRR,500,2000,-0.38333333333333336,-1.3837500000000003,0.5666666666666667
+Equal fusion,Convex-bisection,nDCG@6,500,2000,1.2910993364465333,0.2637397181005588,2.2498033772480084
+Equal fusion,Convex-bisection,HOP2_RECALL@6,396,2000,1.5151515151515151,-2.0202020202020203,5.303030303030303
+Equal fusion,Convex-hard,AllEvidence@6,500,2000,4.4,1.6,7.2
+Equal fusion,Convex-hard,Recall@6,500,2000,1.85,0.65,3.15
+Equal fusion,Convex-hard,Recall@1,500,2000,0.3,-0.4,0.95
+Equal fusion,Convex-hard,Recall@3,500,2000,1.7,0.4,2.9512499999999933
+Equal fusion,Convex-hard,MRR,500,2000,0.39999999999999997,-0.36666666666666675,1.1333333333333333
+Equal fusion,Convex-hard,nDCG@6,500,2000,1.6580683980665407,0.8782994550293237,2.4506671244265616
+Equal fusion,Convex-hard,HOP2_RECALL@6,396,2000,2.525252525252525,-0.25252525252525254,5.555555555555555
+Validation grid,BM25-only,AllEvidence@6,500,2000,-12.8,-17.0,-8.4
+Validation grid,BM25-only,Recall@6,500,2000,-6.5,-8.55,-4.5
+Validation grid,BM25-only,Recall@1,500,2000,-4.1,-5.5,-2.7987500000000067
+Validation grid,BM25-only,Recall@3,500,2000,-8.6,-10.8,-6.398750000000007
+Validation grid,BM25-only,MRR,500,2000,-5.423333333333333,-7.166666666666667,-3.773166666666668
+Validation grid,BM25-only,nDCG@6,500,2000,-8.404967870139,-9.935110644570454,-6.91800655356458
+Validation grid,BM25-only,HOP2_RECALL@6,396,2000,-10.606060606060606,-15.151515151515152,-6.0606060606060606
+Validation grid,Dense-only,AllEvidence@6,500,2000,0.4,-1.4,2.2
+Validation grid,Dense-only,Recall@6,500,2000,0.25,-0.5,1.0
+Validation grid,Dense-only,Recall@1,500,2000,-0.6,-1.1,-0.2
+Validation grid,Dense-only,Recall@3,500,2000,-0.15,-1.05,0.8
+Validation grid,Dense-only,MRR,500,2000,-0.7566666666666667,-1.3569166666666668,-0.28
+Validation grid,Dense-only,nDCG@6,500,2000,-0.17920641345133712,-0.6434165330707121,0.278541303279424
+Validation grid,Dense-only,HOP2_RECALL@6,396,2000,0.0,-1.7676767676767677,1.7676767676767677
+Validation grid,Equal fusion,AllEvidence@6,500,2000,-3.4,-6.2,-0.4
+Validation grid,Equal fusion,Recall@6,500,2000,-1.45,-2.8,-0.15
+Validation grid,Equal fusion,Recall@1,500,2000,-0.3,-1.0,0.45
+Validation grid,Equal fusion,Recall@3,500,2000,-1.5,-2.9,-0.05
+Validation grid,Equal fusion,MRR,500,2000,-0.3733333333333333,-1.1666666666666667,0.46
+Validation grid,Equal fusion,nDCG@6,500,2000,-1.4703057498978709,-2.3030717544503734,-0.6431169628084265
+Validation grid,Equal fusion,HOP2_RECALL@6,396,2000,-1.5151515151515151,-4.797979797979798,1.5151515151515151
+Validation grid,RRF,AllEvidence@6,500,2000,-5.0,-8.0,-2.0
+Validation grid,RRF,Recall@6,500,2000,-2.05,-3.35,-0.75
+Validation grid,RRF,Recall@1,500,2000,-0.85,-1.75,0.0
+Validation grid,RRF,Recall@3,500,2000,-2.3,-3.85,-0.8
+Validation grid,RRF,MRR,500,2000,-0.8733333333333334,-1.7733333333333334,-0.03333333333333334
+Validation grid,RRF,nDCG@6,500,2000,-2.2373326366721056,-3.0541473387331157,-1.4290702194560507
+Validation grid,RRF,HOP2_RECALL@6,396,2000,-2.272727272727273,-5.303030303030303,0.7575757575757576
+Validation grid,Convex-PGD,AllEvidence@6,500,2000,0.4,-1.4,2.2
+Validation grid,Convex-PGD,Recall@6,500,2000,0.25,-0.5,1.0
+Validation grid,Convex-PGD,Recall@1,500,2000,-0.6,-1.1,-0.2
+Validation grid,Convex-PGD,Recall@3,500,2000,-0.15,-1.05,0.8
+Validation grid,Convex-PGD,MRR,500,2000,-0.7566666666666667,-1.3569166666666668,-0.28
+Validation grid,Convex-PGD,nDCG@6,500,2000,-0.17920641345133712,-0.6434165330707121,0.278541303279424
+Validation grid,Convex-PGD,HOP2_RECALL@6,396,2000,0.0,-1.7676767676767677,1.7676767676767677
+Validation grid,Convex-bisection,AllEvidence@6,500,2000,0.4,-1.4,2.2
+Validation grid,Convex-bisection,Recall@6,500,2000,0.25,-0.5,1.0
+Validation grid,Convex-bisection,Recall@1,500,2000,-0.6,-1.1,-0.2
+Validation grid,Convex-bisection,Recall@3,500,2000,-0.15,-1.05,0.8
+Validation grid,Convex-bisection,MRR,500,2000,-0.7566666666666667,-1.3569166666666668,-0.28
+Validation grid,Convex-bisection,nDCG@6,500,2000,-0.17920641345133712,-0.6434165330707121,0.278541303279424
+Validation grid,Convex-bisection,HOP2_RECALL@6,396,2000,0.0,-1.7676767676767677,1.7676767676767677
+Validation grid,Convex-hard,AllEvidence@6,500,2000,1.0,0.0,2.0
+Validation grid,Convex-hard,Recall@6,500,2000,0.4,-0.05,0.9
+Validation grid,Convex-hard,Recall@1,500,2000,0.0,-0.3,0.3
+Validation grid,Convex-hard,Recall@3,500,2000,0.2,-0.4,0.85
+Validation grid,Convex-hard,MRR,500,2000,0.026666666666666658,-0.2733333333333334,0.3266666666666666
+Validation grid,Convex-hard,nDCG@6,500,2000,0.18776264816866928,-0.1004193387896168,0.4814098500477245
+Validation grid,Convex-hard,HOP2_RECALL@6,396,2000,1.0101010101010102,0.0,2.272727272727273

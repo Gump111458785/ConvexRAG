@@ -1,0 +1,219 @@
+{
+  "config": {
+    "dataset": "2wiki",
+    "release": "612bc5039a457880d9e7d84c3b0a4cf154b70e4f",
+    "seed": 20261218,
+    "manifest_sha256": "2bee015a9f0ca971c5f732a86e4acd843942afefc6f1b5e0b0b1b358e520b4e8",
+    "scores_sha256": "f026c9948e4c4cfae97c03ac13c88979d70f200661841f2c729a3d7701502327",
+    "scoring": {
+      "cache_format": 1,
+      "selected_sha256": "e7978c59d6922a798f2f281947dfa08b38475841168c8a6af89f00b46365f548",
+      "dataset": "2wiki",
+      "model": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "model_file_sha256": {
+        "config.json": "bc00af31a4a31b74040d73370aa83b62da34c90b75eb77bfa7db039d90abd591",
+        "model.safetensors": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "pooling": "CLS, L2-normalize then cosine",
+      "passage_text": "title + newline + body",
+      "max_length": 256,
+      "batch_size": 16,
+      "threads": 8,
+      "device": "cpu",
+      "packages": {
+        "torch": "2.7.1+cu118",
+        "transformers": "4.43.3",
+        "numpy": "2.2.6"
+      },
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75,
+        "idf": "log1p((D-df+0.5)/(df+0.5)) per candidate pool",
+        "tokenizer": "[^\\W_]+",
+        "casing": "casefold",
+        "query_terms": "unique"
+      },
+      "minmax_epsilon": 1e-08,
+      "timings": [
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06940490496344864,
+          "dense_seconds": 29.442709792987444,
+          "peak_rss_mib": 1516.90234375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06651742302346975,
+          "dense_seconds": 28.120395398000255,
+          "peak_rss_mib": 1514.79296875,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06506842200178653,
+          "dense_seconds": 24.43768428498879,
+          "peak_rss_mib": 1705.234375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06709548190701753,
+          "dense_seconds": 24.70832461200189,
+          "peak_rss_mib": 1789.80859375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06244978902395815,
+          "dense_seconds": 26.06942542991601,
+          "peak_rss_mib": 1874.6953125,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06825552810914814,
+          "dense_seconds": 27.1186754059745,
+          "peak_rss_mib": 1874.6953125,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06423601496499032,
+          "dense_seconds": 24.3828212430235,
+          "peak_rss_mib": 1944.65234375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06480128306429833,
+          "dense_seconds": 26.42559547093697,
+          "peak_rss_mib": 1945.09375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06477016501594335,
+          "dense_seconds": 24.620255101006478,
+          "peak_rss_mib": 2006.72265625,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06682935904245824,
+          "dense_seconds": 25.811246849945746,
+          "peak_rss_mib": 2044.3671875,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06765575893223286,
+          "dense_seconds": 25.63789999310393,
+          "peak_rss_mib": 2054.93359375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06580641004256904,
+          "dense_seconds": 26.703073389013298,
+          "peak_rss_mib": 2055.25390625,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06908961699809879,
+          "dense_seconds": 29.41577518300619,
+          "peak_rss_mib": 2072.32421875,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.07040547300130129,
+          "dense_seconds": 30.84944236697629,
+          "peak_rss_mib": 2150.1328125,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.06897687702439725,
+          "dense_seconds": 32.26343067002017,
+          "peak_rss_mib": 2151.1015625,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.07182063802611083,
+          "dense_seconds": 30.589797177002765,
+          "peak_rss_mib": 2151.2421875,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.0684630690375343,
+          "dense_seconds": 30.129210717976093,
+          "peak_rss_mib": 2151.7109375,
+          "peak_cuda_allocated_mib": null
+        },
+        {
+          "questions": 100,
+          "passages": 1000,
+          "bm25_seconds": 0.0680085129570216,
+          "dense_seconds": 30.187522485968657,
+          "peak_rss_mib": 2151.7265625,
+          "peak_cuda_allocated_mib": null
+        }
+      ],
+      "pilot_only": false
+    },
+    "python": "3.10.20",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "cvxpy": "1.6.5",
+      "clarabel": "0.10.0",
+      "matplotlib": "3.10.9"
+    }
+  },
+  "lambda": 0.0001,
+  "hard_lambda": 0.1,
+  "methods": {
+    "BM25-only": 1.0,
+    "Dense-only": 0.0,
+    "Equal fusion": 0.5,
+    "RRF": null,
+    "Validation grid": 0.15,
+    "Convex-PGD": 0.0,
+    "Convex-bisection": 0.0,
+    "Convex-hard": 0.20430419275862732
+  },
+  "rrf_constant": 60,
+  "critical_lambda_pairwise": 0.02829742167468939,
+  "critical_lambda_hard": 0.03770707859444213,
+  "lambda_selection": "validation AllEvidence@6, Recall@6, then smaller lambda",
+  "grid_selection": "validation AllEvidence@6, Recall@6, closeness to 0.5, then smaller alpha",
+  "bootstrap_draws": 2000
+}

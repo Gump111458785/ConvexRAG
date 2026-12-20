@@ -1,0 +1,81 @@
+{
+  "channels": [
+    "BM25-full",
+    "BM25-title",
+    "Token-overlap",
+    "Dense (BGE)"
+  ],
+  "locked_lambda": 0.0001,
+  "locked_weights": {
+    "BM25-full": 0.0,
+    "BM25-title": 0.06121008958480045,
+    "Token-overlap": 0.0,
+    "Dense (BGE)": 0.9387899104152
+  },
+  "bootstrap_vs_baselines": {
+    "Equal 4-way": {
+      "AllEvidence@6": {
+        "delta_pp": 7.6,
+        "ci95_low_pp": 3.8,
+        "ci95_high_pp": 11.4
+      },
+      "Recall@6": {
+        "delta_pp": 3.45,
+        "ci95_low_pp": 1.7,
+        "ci95_high_pp": 5.2
+      },
+      "Recall@1": {
+        "delta_pp": -0.95,
+        "ci95_low_pp": -1.75,
+        "ci95_high_pp": -0.15
+      },
+      "Recall@3": {
+        "delta_pp": 1.85,
+        "ci95_low_pp": -0.05,
+        "ci95_high_pp": 3.65
+      },
+      "MRR": {
+        "delta_pp": -1.05,
+        "ci95_low_pp": -1.9333333333333333,
+        "ci95_high_pp": -0.21666666666666667
+      },
+      "nDCG@6": {
+        "delta_pp": 2.0402672715751624,
+        "ci95_low_pp": 0.8424197565203156,
+        "ci95_high_pp": 3.2124763989665563
+      }
+    },
+    "Dense (BGE) only": {
+      "AllEvidence@6": {
+        "delta_pp": -0.4,
+        "ci95_low_pp": -1.0,
+        "ci95_high_pp": 0.0
+      },
+      "Recall@6": {
+        "delta_pp": -0.25,
+        "ci95_low_pp": -0.6,
+        "ci95_high_pp": 0.0
+      },
+      "Recall@1": {
+        "delta_pp": 0.35,
+        "ci95_low_pp": 0.05,
+        "ci95_high_pp": 0.75
+      },
+      "Recall@3": {
+        "delta_pp": -0.25,
+        "ci95_low_pp": -0.85,
+        "ci95_high_pp": 0.3
+      },
+      "MRR": {
+        "delta_pp": 0.46666666666666673,
+        "ci95_low_pp": 0.13333333333333333,
+        "ci95_high_pp": 0.9333333333333333
+      },
+      "nDCG@6": {
+        "delta_pp": 0.09496723062773502,
+        "ci95_low_pp": -0.12990966875832877,
+        "ci95_high_pp": 0.3470867596564627
+      }
+    }
+  }
+}
