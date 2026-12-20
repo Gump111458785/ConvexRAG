@@ -3,9 +3,13 @@
 % TrueType CJK fonts (CID TrueType + ToUnicode) for universal PDF.js and desktop rendering
 \setCJKmainfont[
   BoldFont={WenQuanYi Zen Hei},
+  BoldFeatures={FakeBold=2.2},
   ItalicFont={AR PL KaitiM GB}
 ]{AR PL SungtiL GB}
-\setCJKsansfont{WenQuanYi Zen Hei}
+\setCJKsansfont[
+  BoldFont={WenQuanYi Zen Hei},
+  BoldFeatures={FakeBold=2.5}
+]{WenQuanYi Zen Hei}
 \setCJKmonofont{WenQuanYi Zen Hei}
 
 \usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.5cm]{geometry}
@@ -102,33 +106,28 @@
 \begin{document}
 
 % ==================== Cover Page (Tongji Course Report Template) ====================
+\newcommand{\coverline}[1]{\underline{\makebox[10.8cm][l]{\hspace{0.5em}\raisebox{0.18em}{#1}}}}
+
 \begin{titlepage}
   \thispagestyle{empty}
   \centering
-  \vspace*{1.6cm}
-  {\huge\bfseries 凸优化理论与应用课程报告\par}
-  \vspace{2.0cm}
-  {\Huge\bfseries 同\ 济\ 大\ 学\par}
-  \vspace{0.35cm}
-  {\large\scshape TONGJI UNIVERSITY\par}
+  \vspace*{2.2cm}
+  {\zihao{1}\sffamily\bfseries 凸优化理论与应用课程报告\par}
   \vspace{2.6cm}
+  \includegraphics[width=10.2cm, trim=0 6 0 0, clip]{assets/tongji_logo.png}\par
+  \vspace{3.4cm}
 
-  \begin{flushleft}
-    \hspace*{2.2cm}
-    \begin{minipage}{11.5cm}
-      \large
-      \renewcommand{\arraystretch}{1.95}
-      \begin{tabular}{@{}l@{\quad}l@{}}
-        \textbf{课程名称：} & 凸优化理论与应用 \\
-        \textbf{任课教师：} & 王睿 \\
-        \textbf{报告名称：} & 基于约束凸优化的多跳 RAG 混合检索权重学习 \\
-        \textbf{姓\qquad 名：} & 冯甘雨 \\
-        \textbf{学\qquad 号：} & 2634082 \\
-        \textbf{日\qquad 期：} & 2026.12.20 \\
-        \textbf{开源仓库：} & \normalsize\url{https://github.com/Gump111458785/ConvexRAG}
-      \end{tabular}
-    \end{minipage}
-  \end{flushleft}
+  {\zihao{-3}
+  \renewcommand{\arraystretch}{2.25}
+  \begin{tabular}{@{}l@{\;}l@{}}
+    {\sffamily\bfseries 课程名称：} & \coverline{凸优化理论与应用} \\
+    {\sffamily\bfseries 任课教师：} & \coverline{王睿} \\
+    {\sffamily\bfseries 报告名称：} & \coverline{\zihao{4}基于约束凸优化的多跳 RAG 混合检索权重学习} \\
+    {\sffamily\bfseries 姓\qquad 名：} & \coverline{冯甘雨} \\
+    {\sffamily\bfseries 学\qquad 号：} & \coverline{2634082} \\
+    {\sffamily\bfseries 日\qquad 期：} & \coverline{2026.12.20}
+  \end{tabular}
+  \par}
   \vfill
 \end{titlepage}
 
