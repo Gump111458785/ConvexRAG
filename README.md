@@ -15,9 +15,9 @@ bash scripts/fetch_assets.sh
 
 下载脚本默认直连 Hugging Face 的作者发布仓库，固定 2Wiki Parquet 和 BGE 的修订版，并核对官方公布的两个数据文件及模型权重 SHA256。官方端点无法直连时，可用 `bash scripts/fetch_assets.sh https://hf-mirror.com` 直连镜像。官方 2Wiki ZIP 也可由预处理模块读取，ZIP 中需要有唯一的 `train.json` 和 `dev.json`。使用 ZIP 时，以 `DATASET_SOURCE`、`DATASET_URL` 和 `DATASET_VERSION` 记录实际来源。MuSiQue-Ans 可将官方 ZIP 置于 `inputs/musique_v1.0.zip`，或通过 `DATASET_SOURCE` 指向 ZIP 或解压目录。下载完成后的实验流程离线运行。
 
-- 2WikiMultiHopQA 论文及数据说明。[论文](https://aclanthology.org/2020.coling-main.580/) · [官方仓库](https://github.com/Alab-NII/2wikimultihop) · [Parquet 版本的校验值](https://huggingface.co/datasets/xanhho/2WikiMultihopQA/commit/6ef4eb1bc94ca4a768bb86809fafe777ad795995)
-- BGE-base-en-v1.5 的用法与权重校验值。[模型卡](https://huggingface.co/BAAI/bge-base-en-v1.5) · [权重文件](https://huggingface.co/BAAI/bge-base-en-v1.5/blob/main/model.safetensors)
-- MuSiQue-Ans 论文和 v1.0 数据下载入口。[论文](https://aclanthology.org/2022.tacl-1.31/) · [官方仓库](https://github.com/stonybrooknlp/musique)
+- 2WikiMultiHopQA 论文及数据说明：[论文](https://aclanthology.org/2020.coling-main.580/)、[官方仓库](https://github.com/Alab-NII/2wikimultihop)、[Parquet 版本的校验值](https://huggingface.co/datasets/xanhho/2WikiMultihopQA/commit/6ef4eb1bc94ca4a768bb86809fafe777ad795995)
+- BGE-base-en-v1.5 的用法与权重校验值：[模型卡](https://huggingface.co/BAAI/bge-base-en-v1.5)、[权重文件](https://huggingface.co/BAAI/bge-base-en-v1.5/blob/main/model.safetensors)
+- MuSiQue-Ans 论文和 v1.0 数据下载入口：[论文](https://aclanthology.org/2022.tacl-1.31/)、[官方仓库](https://github.com/stonybrooknlp/musique)
 
 ## 运行
 
